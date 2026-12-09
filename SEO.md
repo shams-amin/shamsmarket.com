@@ -226,6 +226,34 @@ Pacific on the 9th of each month (first run 2026-10-09), adds a line to the log 
   Copilot needs sign-in. Listings: Yelp now 9 to 9 (fixed), 3.1 from 57, no `#2`; Bing matches, 3/5 from 58 Yelp reviews,
   and now shows the new description; Apple Maps 9 to 9, phone matches, no `#2`, unclaimed, 58% of 66; Zabihah unchanged
   (8:30, Tuesday ends 9 AM, garbled Dari text, no `#2`, no phone, no website).
+- 2026-12-09: Monthly check. `tools/check.py` passed. www 200, bare domain 301 to www, http 301 to https; `shamsmarket.net`
+  still a 302 to http://shamsmarket.com over http and "Coming Soon" over https; nameservers still Wix's (ns0/ns1.wixdns.net).
+  Search Console, Nov 10 to Dec 7 against Oct 13 to Nov 9: clicks 65 against 60, impressions 4,570 against 3,380, CTR 1.4%
+  against 1.8%, average position 10.3 against 11.6. Top queries by clicks: shams market 12, shams market sacramento 6, shams
+  kabob 3, shams restaurant menu 2. Shown without clicks: afghan market sacramento 59 impressions (position 5.9), afghan
+  store sacramento 18, halal meat sacramento 10, afghan restaurant sacramento 6 (position 27.3); halal market sacramento 18
+  impressions, 1 click. Pages: home 33 clicks and 3,329 impressions, tagged gbp-listing address 31 clicks and 1,864
+  impressions; old Wix addresses still shown (/product-page/hijabs 96 impressions, /shop 59), all redirecting. Page
+  indexing: 4 indexed, 7 "Page with redirect" (expected). Generative AI report, last 28 days: 509 impressions, 5 clicks
+  (home 324 and 5, tagged address 225 and 0); since 2026-10-08: 937 impressions, 15 clicks. AI control "Include"
+  (inherited). Business Profile: 3.8 from 1,159 reviews (+7); Jul to Dec 2026 totals 10,287 interactions, 41,383 profile
+  views, 22,013 searches (top: "grocery store" 4,647), 3,745 calls, 6,226 directions, 316 website clicks; November against
+  October: interactions 2,149/1,764, calls 831/650, directions 1,265/1,072, website clicks 53/42. Both new categories, the 11
+  services, the description, the tagged link and 9-to-9 hours are live; no special hours set (Google prompts for Christmas
+  Eve); Google added a TikTok profile, tiktok.com/@shams_market, to the listing by itself; menu still empty. Google,
+  signed-in Chrome with pws=0 (not a private window; the map distances, 13 to 31 mi, show the browser was not in
+  Sacramento, so map results are not a local view): web results 2nd for afghan grocery store sacramento (3rd last month),
+  1st for afghan bakery sacramento (2nd), about 3rd for halal market sacramento ebt (4th), whose AI Overview names Shams
+  Market and cites shamsmarket.com; absent from page 1 for halal meat sacramento and afghan restaurant sacramento (AI
+  Overview: Aria, Baam e Dunia, Barg; a Tripadvisor "Shams Kabob" listing shows in the images). Top three map results:
+  afghan grocery: Afghan Halal Market, Afghan Super Market & Homegoods, Halal Mart; halal meat: Royal International, Sunrise,
+  Halal Mart; bakery: Halal Mart, Afghan Supermarket & Bakery, Afghan Halal Market; EBT: Halal Mart, Sunrise, Halal Mini
+  Mart; restaurant: not measured (the map block did not load in the page text). Perplexity (logged out) named Shams Market
+  first for Afghan grocery, citing shamsmarket.com; the other two questions not measured (Perplexity asked to sign up).
+  ChatGPT and Gemini skipped (only Shams's signed-in accounts), Copilot needs sign-in. Listings: Bing matches (name, `#2`,
+  phone, hours, new description), 3/5 from 57 Yelp reviews, but its sitelinks still list old Wix pages; Apple Maps 9 to 9,
+  phone matches, no `#2`, unclaimed, 58% of 66; Yelp 9 to 9 (per its search snippet), 3.1 from 57, no `#2`; Zabihah
+  unchanged (8:30 per its search snippet); MapQuest shows "Ste 10".
 
 ## Sources
 
