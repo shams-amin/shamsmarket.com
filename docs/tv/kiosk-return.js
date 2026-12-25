@@ -1,17 +1,19 @@
 // Kiosk return: on a TV box, the menu page calls its kiosk app back to the front when something
-// has covered it: the Google TV home screen (after a press of Home, or by itself after a power cut),
-// another app, or the kiosk app's own side menu (a press of Back).
+// has covered it: the Google TV home screen (after a press of Home, or by itself whenever the box finds the
+// internet again), another app, or the kiosk app's own side menu (a press of Back).
 //
 // There are two waits:
-//   quick      20 seconds. The usual case: a stray press of Home or Back, or a home screen nobody asked for.
+//   quick      10 seconds. The usual case: a stray press of Home or Back, or a home screen nobody asked for.
 //   patient   180 seconds. If the menu is covered again within two minutes of calling itself back,
 //             someone is doing it on purpose, to reach the box's Settings, and gets three minutes.
 //             It also keeps the page from fighting a home screen that insists.
+// Within a minute after the network came back the wait is always the quick one: a box pushes its home screen in
+// front each time it finds the internet again, so on a shaky Wi-Fi that can happen twice in two minutes.
 //
 // It is active only when the address ends in #kiosk, which the box setup kit adds to the start
 // address. In any other browser this code does nothing.
 //   #kiosk       the waits come from menu.json: settings.kiosk_quick_return_seconds (quick) and
-//                settings.kiosk_return_seconds (patient), 20 and 180 if it says nothing
+//                settings.kiosk_return_seconds (patient), 10 and 180 if it says nothing
 //   #kiosk=20    wait 20 seconds every time, whatever menu.json says (for tests)
 // kiosk_return_seconds 0 switches the return off. kiosk_quick_return_seconds 0 switches off only the
 // quick wait, and every return then takes the patient one. The quick wait is never the longer of the two.
@@ -38,10 +40,11 @@
   var fromHash = m[1] ? parseInt(m[1], 10) : null;
   var INTENT = 'intent:#Intent;component=de.ozerov.fully/.MainActivity;end';
   var FRESH = 'intent:#Intent;launchFlags=0x10008000;component=de.ozerov.fully/.FullyActivity;end';   // new task, cleared
-  var QUICK = 20, PATIENT = 180, LONGEST = 240, AGAIN = 30, SOON = 120, FRESH_GAP = 60;       // seconds
+  var QUICK = 10, PATIENT = 180, LONGEST = 240, AGAIN = 30, SOON = 120, FRESH_GAP = 60, NETWORK = 60;   // seconds
   var cover = null;                               // while covered: { since, onPurpose, asked, panel }
   var ended = null;                               // the last covering, and the counts as they were before it ended
   var lastTry = null, backAt = null;              // the last time the page asked, and the last time that worked
+  var onlineAt = null;                            // the last time the network came back
   var tries = 0, returns = 0;
 
   // Seconds since the page was loaded. Not the time of day: a box that starts without internet has a wrong
@@ -68,11 +71,13 @@
     var q = number(fromHash !== null ? fromHash : window.ShamsKioskQuickSeconds, QUICK);
     return q ? Math.min(q, patient()) : patient();
   }
-  function cameBackSoonBefore(t) { return backAt !== null && t - backAt < SOON; }
-  // The wait for this covering or, while the menu is in front, for one that would start now.
-  function wait(t) {
-    return (cover ? cover.onPurpose : cameBackSoonBefore(t)) ? patient() : quick();
+  // Whether a covering that starts now looks like somebody's purpose: soon after the menu called itself back, and
+  // not just after the network came back.
+  function onPurpose(t) {
+    return backAt !== null && t - backAt < SOON && !(onlineAt !== null && t - onlineAt < NETWORK);
   }
+  // The wait for this covering or, while the menu is in front, for one that would start now.
+  function wait(t) { return (cover ? cover.onPurpose : onPurpose(t)) ? patient() : quick(); }
 
   // What is over the menu now: 'app', 'panel', or null for nothing.
   function covering() {
@@ -95,6 +100,12 @@
     setTimeout(function () { if (f.parentNode) f.parentNode.removeChild(f); }, 5000);
   }
 
+  // Looks again on the very second the wait is over, not up to five seconds later.
+  function lookAgain(t) {
+    var w = wait(t);
+    if (w) setTimeout(tick, (cover.since + w - t) * 1000 + 20);
+  }
+
   function tick() {
     var t = now(), by = covering();
     if (!by) {
@@ -114,7 +125,10 @@
       returns = ended.returns;
       backAt = ended.backAt;
     }
-    if (!cover) cover = { since: t, onPurpose: cameBackSoonBefore(t), asked: 0, panel: false };
+    if (!cover) {
+      cover = { since: t, onPurpose: onPurpose(t), asked: 0, panel: false };
+      lookAgain(t);
+    }
     if (by === 'panel') cover.panel = true;       // it stays there behind another app too
     var w = wait(t);
     if (!w || t - cover.since < w) return;
@@ -127,6 +141,13 @@
     }
   }
 
+  window.addEventListener('online', function () {
+    onlineAt = now();
+    if (cover && onlineAt - cover.since < 5) {    // the home screen was faster than this news
+      cover.onPurpose = false;
+      lookAgain(onlineAt);
+    }
+  });
   document.addEventListener('visibilitychange', tick);
   window.addEventListener('blur', tick);
   window.addEventListener('focus', tick);

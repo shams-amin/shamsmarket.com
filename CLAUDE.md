@@ -161,9 +161,10 @@ Edit `docs/tv/data/menu.json` and nothing else. Shams can change this file himse
 - Set `"version"` at the top to the current time, for example `"2026-12-25T18:30:00Z"`.
 - `"kiosk_quick_return_seconds"` and `"kiosk_return_seconds"` under `"settings"` belong to the TV boxes, not to
   the menu: how many seconds a box lets something cover the menu (its home screen, or the kiosk browser's side
-  menu) before the page brings the menu back. The first (`20`) is the usual wait. The second (`180`) counts when
+  menu) before the page brings the menu back. The first (`10`) is the usual wait. The second (`180`) counts when
   the menu is covered again within two minutes of coming back, because then someone pressed Home or Back on
-  purpose. `0` for the first leaves only the long wait, and `0` for the second switches the return off. More
+  purpose. It does not count in the minute after a box found the internet again, when its home screen comes up
+  by itself. `0` for the first leaves only the long wait, and `0` for the second switches the return off. More
   than `240` counts as 240: a box stops a covered page after five minutes, so a longer wait would never come.
   Leave both alone unless Shams or the TV box setup asks for a change.
 - Keep the file valid JSON with two-space indents. A TV that gets a broken file keeps showing the last good menu,
