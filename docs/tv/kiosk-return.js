@@ -22,14 +22,15 @@
 // How it notices:
 //   another app in front    document.visibilityState is "hidden"
 //   a panel over the menu   the page is still "visible" but has lost the focus. That is the kiosk app's side
-//                           menu, which pushes the menu off to the right, or the app's settings. A page that
-//                           never had the focus is not judged by it.
-// What it does: it loads an intent: address in a hidden frame. The kiosk app (Fully Kiosk Browser with
-// "Open URL Schemes in Other Apps" on, a free setting) answers by starting its own main screen, which brings
-// it to the front and closes its side menu. If that did not help:
-//   another app in front    it asks again every 30 seconds, until the browser stops the page
-//   a panel over the menu   after 30 seconds it asks once for a fresh start of the app's screen. That closes
-//                           the app's settings too, and loads this page anew. Not more than once in ten minutes.
+//                           menu, which pushes the menu off to the right, the app's settings, or one of its
+//                           small windows. A page that never had the focus is not judged by it.
+// What it does: it loads an intent: address in a hidden frame, and the kiosk app answers (Fully Kiosk Browser
+// with "Open URL Schemes in Other Apps" on, a free setting).
+//   another app in front    the app brings its main screen to the front, with this page as it is
+//   a panel over the menu   the app starts its screen afresh. That closes whatever the app itself had open, and
+//                           loads this page anew. The gentler way does not do: it leaves the app's settings
+//                           open, and a small window too, while it hands the focus back to the page.
+// While the menu stays covered the page asks again every 30 seconds, for a fresh start once a minute at most.
 // If the app does not answer, nothing happens and the page stays as it is.
 (function () {
   var m = /^#kiosk(?:=(\d+))?$/.exec(location.hash);
@@ -37,8 +38,8 @@
   var fromHash = m[1] ? parseInt(m[1], 10) : null;
   var INTENT = 'intent:#Intent;component=de.ozerov.fully/.MainActivity;end';
   var FRESH = 'intent:#Intent;launchFlags=0x10008000;component=de.ozerov.fully/.FullyActivity;end';   // new task, cleared
-  var QUICK = 20, PATIENT = 180, LONGEST = 240, AGAIN = 30, SOON = 120, FRESH_GAP = 600;      // seconds
-  var cover = null;                               // while covered: { since, onPurpose, asked }
+  var QUICK = 20, PATIENT = 180, LONGEST = 240, AGAIN = 30, SOON = 120, FRESH_GAP = 60;       // seconds
+  var cover = null;                               // while covered: { since, onPurpose, asked, panel }
   var ended = null;                               // the last covering, and the counts as they were before it ended
   var lastTry = null, backAt = null;              // the last time the page asked, and the last time that worked
   var tries = 0, returns = 0;
@@ -55,7 +56,7 @@
     var s = (Date.now() - Number(read('localStorage', 'shams-kiosk-fresh') || 0)) / 1000;
     return s >= 0 ? s : Infinity;
   }
-  if (sinceFresh() < 60) { backAt = now(); returns = 1; }       // this page came out of a fresh start: a return
+  if (sinceFresh() < FRESH_GAP) { backAt = now(); returns = 1; }  // this page came out of a fresh start: a return
 
   function number(value, usual) {
     return Math.min(typeof value === 'number' && value >= 0 ? value : usual, LONGEST);
@@ -107,21 +108,22 @@
       return;
     }
     if (!cover && by === 'panel' && ended && t - ended.at < 1) {
-      // When the app is asked to the front while its settings are open, the page gets the focus for an instant
-      // (50 ms on the virtual TV) and loses it again. That was no return: the same covering goes on.
+      // Asked to the front the gentle way while its settings are open, the app gives the page the focus for an
+      // instant (50 ms on the virtual TV) and takes it back. That was no return: the same covering goes on.
       cover = ended.cover;
       returns = ended.returns;
       backAt = ended.backAt;
     }
-    if (!cover) cover = { since: t, onPurpose: cameBackSoonBefore(t), asked: 0 };
+    if (!cover) cover = { since: t, onPurpose: cameBackSoonBefore(t), asked: 0, panel: false };
+    if (by === 'panel') cover.panel = true;       // it stays there behind another app too
     var w = wait(t);
     if (!w || t - cover.since < w) return;
     if (cover.asked && t - lastTry < AGAIN) return;     // asked a moment ago
-    if (by === 'app' || !cover.asked) {
-      ask(INTENT);
-    } else if (cover.asked === 1 && sinceFresh() >= FRESH_GAP) {
+    if (cover.panel && sinceFresh() >= FRESH_GAP) {
       write('localStorage', 'shams-kiosk-fresh', String(Date.now()));
       ask(FRESH);
+    } else {
+      ask(INTENT);
     }
   }
 

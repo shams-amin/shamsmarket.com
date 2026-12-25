@@ -1,6 +1,6 @@
 {
   "_about": "LIVE menu of the Shams Market TV screens. The screens read this file about once a minute. It is changed by the phone page (/tv/admin/) and by scripts/menu-set.mjs; prices are plain numbers. Optional per item: \"sold_out\": true (dimmed, Sold out in place of the price) and \"hidden\": true (not shown). settings.kiosk_quick_return_seconds (20) and settings.kiosk_return_seconds (180) are how many seconds a TV box waits before it brings the menu back to the front after something covered it: the quick one normally, the other one when the menu is covered again within two minutes of coming back. 0 for the quick one leaves only the other; 0 for kiosk_return_seconds switches the return off. More than 240 counts as 240, because the box's browser stops a covered page after five minutes. Keep 2-space JSON.",
-  "version": "2026-12-25T09:35:19Z",
+  "version": "2026-12-25T10:14:31Z",
   "currency": "USD",
   "settings": {
     "show_dollar": false,
