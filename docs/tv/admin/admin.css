@@ -1,6 +1,6 @@
 /* Shams Market phone page. Mobile first, one hand, big targets. Colours and fonts from brand/tokens.css and fonts/fonts.css. */
 *, *::before, *::after { box-sizing: border-box; }
-html { -webkit-text-size-adjust: 100%; }
+html { -webkit-text-size-adjust: 100%; color-scheme: only light; }
 body {
   margin: 0; background: var(--sm-paper); color: var(--sm-ink);
   font-family: var(--font-latin); font-size: 18px; line-height: 1.4; font-weight: 400;

@@ -175,9 +175,10 @@ The page shells (`1/`, `2/`, `3/`, `preview/`, `index.html`), `live.js`, `sw.js`
 `data/fallback.js`, `data/menukit.js`, `admin/`, `designs/`, `fonts/`, `brand/` and `photos/` come out of a build. The
 source is the menu project in Shams's Claude project "Shams Market" (project files, folder `menu/`; its `README.md`
 and `live/README.md` explain the build), with a copy on his Mac in `~/Claude/Projects/Shams Market Menu`. A change
-is made there, built with `node scripts/build-tv-site.mjs --live <design> --previews charcoal,paper,red --menu
-<the current docs/tv/data/menu.json>`, and the result replaces `docs/tv/` except `docs/tv/check/`. Passing the
-current `menu.json` to the build keeps the prices Shams set from his phone.
+is made there and brought here with `scripts/publish-tv-site.sh <path to this repository> <design>`. That script
+pulls this repository, builds with the prices that are live right now (`--prices-from docs/tv/data/menu.json`,
+so the prices Shams set from his phone are kept), replaces `docs/tv/` except `docs/tv/check/`, and runs
+`tools/check.py`. Then commit and push as usual.
 
 Do not hand-edit the built files. Each TV keeps an offline copy tied to the build id in `version.json`, so a hand
 edit does not reach the screens, and the next build would undo it.
