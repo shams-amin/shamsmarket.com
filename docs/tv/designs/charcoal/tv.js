@@ -7,7 +7,7 @@ window.ShamsTV = {
   // Draw screen 1, 2 or 3 into `stage`. Idempotent.
   render: function (stage, menu, screen, opts) {
     var K = window.MenuKit;
-    var esc = K.esc;
+    var esc = K.esc, txt = K.text || K.esc;
     var base = (opts && opts.base) || '';
     var labels = menu.labels || {};
     var store = menu.store || {};
@@ -69,7 +69,7 @@ window.ShamsTV = {
       return '<li class="ch-item' + (it.sold_out ? ' is-out' : '') + '" data-item="' + esc(it.id) + '">' +
         (badge && !inline ? '<span class="ch-badge">' + esc(badge) + '</span>' : '') +
         '<div class="ch-line">' + nameHTML(it, inline) + priceHTML(it, fmt) + '</div>' +
-        (it.short_en ? '<p class="ch-desc">' + esc(it.short_en) + '</p>' : '') +
+        (it.short_en ? '<p class="ch-desc">' + txt(it.short_en) + '</p>' : '') +
         '</li>';
     }
     function listHTML(items, extraClass) {
@@ -93,7 +93,7 @@ window.ShamsTV = {
         '<div class="ch-group-body"><ul class="ch-group-names">' + rows + '</ul>' +
         (once ? '<div class="ch-group-price"><span class="ch-price" data-price="' + esc(ids[0]) + '" data-price-for="' + esc(ids.join(' ')) +
           '">' + numHTML(fmt(items[0].price)) + '</span></div>' : '') + '</div>' +
-        (sec.short_en ? '<p class="ch-desc">' + esc(sec.short_en) + '</p>' : '') +
+        (sec.short_en ? '<p class="ch-desc">' + txt(sec.short_en) + '</p>' : '') +
         '</li></ul>';
     }
     function titlesHTML(sec, tag, cls) {
@@ -132,7 +132,7 @@ window.ShamsTV = {
           '<header class="ch-head">' + titlesHTML(first, 'h1') + markHTML() + '</header>' +
           '<div class="ch-rule"></div>' +
           '<div class="ch-col">' + body +
-            (foot ? '<p class="ch-note">' + esc(foot) + '</p>' : '') +
+            (foot ? '<p class="ch-note">' + txt(foot) + '</p>' : '') +
           '</div>' +
         '</div>';
     } else {

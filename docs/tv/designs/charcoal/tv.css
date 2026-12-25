@@ -46,6 +46,11 @@ body{margin:0} /* the thin tv.html test page needs this; the live player sets it
 #stage .ch-badge--inline{display:inline;margin-left:22px}
 #stage .ch-note{margin-top:auto;padding-top:14px;border-top:2px solid var(--sm-dark-line-strong);
   font-size:30px;line-height:38px;color:var(--sm-dark-muted-strong)}
+/* one list on the screen (Kabobs, Afghan Classics): its rows share the height, so four dishes sit as
+   calmly as five and the last rule meets the foot line */
+#stage .ch:not(.ch--dense) .ch-col > .ch-list:only-of-type{flex:1 1 auto;display:flex;flex-direction:column}
+#stage .ch:not(.ch--dense) .ch-col > .ch-list:only-of-type > .ch-item{flex:1 1 0;max-height:200px;display:flex;
+  flex-direction:column;justify-content:center}
 /* a sixth item still fits: rows close up and the foot line gives way */
 #stage .ch--dense .ch-item{padding:6px 0}
 #stage .ch--dense .ch-note{display:none}

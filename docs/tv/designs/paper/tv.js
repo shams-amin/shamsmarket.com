@@ -15,7 +15,7 @@ window.ShamsTV = {
   // and designs/ ('../../' in tv.html; different in the live player).
   render: function (stage, menu, screen, opts) {
     var K = window.MenuKit;
-    var esc = K.esc;
+    var esc = K.esc, txt = K.text || K.esc;
     var base = (opts && opts.base) || '';
     var L = menu.labels || {};
     var store = menu.store || {};
@@ -84,13 +84,13 @@ window.ShamsTV = {
       h += '<div class="pp-l1"><span class="pp-en">' + esc(it.en) + '</span>';
       // The English qualifier is shown only where there is no description to carry it (drinks).
       if (it.en_sub && !withDesc) h += '<span class="pp-sub">' + esc(it.en_sub) + '</span>';
-      h += '<span class="pp-fa" lang="fa-AF" dir="rtl"><span class="pp-fa-name">' + esc(it.fa || '') + '</span>' +
+      h += '<span class="pp-fa" lang="fa-AF" dir="rtl"><span class="pp-fa-name">' + esc(it.fa || '') + (it.fa_sub ? '&zwnj;' : '') + '</span>' +
         (it.fa_sub ? '<span class="pp-fa-sub">' + esc(it.fa_sub) + '</span>' : '') + '</span>';
       if (o.price !== false) h += priceCell(sec, it, fmt);
       h += '</div>';
       var unit = it.unit && !it.sold_out && o.price !== false ? (label(it.unit) || it.unit) : '';
       if (withDesc || unit) {
-        h += '<div class="pp-l2"><span class="pp-desc">' + esc(withDesc ? it.short_en : '') + '</span>' +
+        h += '<div class="pp-l2"><span class="pp-desc">' + txt(withDesc ? it.short_en : '') + '</span>' +
           (unit ? '<span class="pp-unit">' + esc(unit) + '</span>' : '') + '</div>';
       }
       return h + '</li>';
@@ -133,7 +133,7 @@ window.ShamsTV = {
           ids.push(items[i].id);
           if (Number(priceOf(lead, items[i])) !== Number(priceOf(lead, items[0]))) same = false;
         }
-        if (lead.short_en) html += '<p class="pp-desc pp-lead">' + esc(lead.short_en) + '</p>';
+        if (lead.short_en) html += '<p class="pp-desc pp-lead">' + txt(lead.short_en) + '</p>';
         if (same) {
           // one price for the whole group, shown once beside the names
           html += '<div class="pp-group">' + list(lead, { desc: false, price: false, cls: 'pp-plain' }) +
@@ -164,7 +164,7 @@ window.ShamsTV = {
           // a section with a single item of the same name: the title line is the item
           html += '<div class="pp-solo' + (one.sold_out ? ' is-out' : '') + '" data-item="' + esc(one.id) +
             '" style="--pp-pw:' + priceWidth(sec) + 'px"><div class="pp-l1">' + heading(sec) + priceCell(sec, one, f) + '</div>' +
-            (one.short_en ? '<p class="pp-desc">' + esc(one.short_en) + '</p>' : '') + '</div>';
+            (one.short_en ? '<p class="pp-desc">' + txt(one.short_en) + '</p>' : '') + '</div>';
         } else {
           html += heading(sec) + list(sec, { desc: its.length <= 2, cls: 'pp-plain' });
         }

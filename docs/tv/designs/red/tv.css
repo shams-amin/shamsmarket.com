@@ -121,6 +121,12 @@ body { margin: 0; } /* the thin tv.html test page needs this; the live player se
   background: var(--crm); color: var(--red); padding: 4px 11px 5px 14px;
 }
 
+/* where a column ends early, one quiet line closes it at the foot */
+#stage .foot {
+  margin-top: auto; padding-top: 14px; border-top: 2px solid var(--rule);
+  font: 600 32px/1.2 var(--font-condensed, 'Oswald', sans-serif); text-transform: uppercase; letter-spacing: .08em;
+}
+
 /* sold out: the row steps back, the words "Sold out" stay readable */
 #stage .row.is-out .nm, #stage .row.is-out .fa, #stage .row.is-out .ds, #stage .row.is-out .tagline,
 #stage .sec.solo.is-out .hd-en, #stage .sec.solo.is-out .hd-fa, #stage .sec.solo.is-out .sd { opacity: .45; }

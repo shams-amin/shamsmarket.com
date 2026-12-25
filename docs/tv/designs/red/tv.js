@@ -7,7 +7,7 @@ window.ShamsTV = {
   // Draw screen 1, 2 or 3 into `stage`. Idempotent: calling it again with new data replaces the content.
   render(stage, menu, screen, opts) {
     const K = window.MenuKit;
-    const esc = K.esc;
+    const esc = K.esc, txt = K.text || K.esc;
     const base = opts && opts.base != null ? String(opts.base) : '';
     const n = [1, 2, 3].indexOf(Number(screen)) >= 0 ? Number(screen) : 1;
     const labels = (menu && menu.labels) || {};
@@ -45,7 +45,7 @@ window.ShamsTV = {
     const row = (it, price, slot, stack) => {
       const out = !!it.sold_out;
       const id = esc(it.id);
-      const fa = '<span class="fa" lang="fa-AF" dir="rtl"><span class="fa-n">' + esc(it.fa) + '</span>' +
+      const fa = '<span class="fa" lang="fa-AF" dir="rtl"><span class="fa-n">' + esc(it.fa) + (it.fa_sub && !out ? '&zwnj;' : '') + '</span>' +
         (it.fa_sub && !out ? '<span class="fasub">' + esc(it.fa_sub) + '</span>' : '') + '</span>';
       const tag = out
         ? '<span class="pr out" data-price="' + id + '">' + esc(soldOut) + '</span>'
@@ -58,7 +58,7 @@ window.ShamsTV = {
       if (stack) h += '<div class="l2">' + fa + '</div>';
       const unit = slot && !out ? unitText(it) : '';
       if (it.short_en || unit || (!slot && out)) {
-        h += '<div class="l2">' + (it.short_en ? '<span class="ds">' + esc(it.short_en) + '</span>' : '') +
+        h += '<div class="l2">' + (it.short_en ? '<span class="ds">' + txt(it.short_en) + '</span>' : '') +
           (!slot && out ? tag : '') +
           (unit ? '<span class="unit">' + esc(unit) + '</span>' : '') + '</div>';
       }
@@ -79,7 +79,7 @@ window.ShamsTV = {
           head(sec, '<span class="hd-pr' + (out ? ' out' : '') + '" data-price="' + id + '">' +
             esc(out ? soldOut : money(it.price, two)) + '</span>') +
           ((it.short_en || it.en_sub || unit)
-            ? '<div class="sd"><span class="ds">' + esc(it.short_en || it.en_sub || '') + '</span>' +
+            ? '<div class="sd"><span class="ds">' + txt(it.short_en || it.en_sub || '') + '</span>' +
               (unit ? '<span class="unit">' + esc(unit) + '</span>' : '') + '</div>'
             : '') +
           '</div>';
@@ -97,7 +97,7 @@ window.ShamsTV = {
       } else {
         h += head(sec, '');
       }
-      if (sec.short_en) h += '<div class="sd"><span class="ds">' + esc(sec.short_en) + '</span></div>';
+      if (sec.short_en) h += '<div class="sd"><span class="ds">' + txt(sec.short_en) + '</span></div>';
       const texts = items.map((it) => money(it.price, two));
       const slot = !shared;
       const stack = slot && sec.price_all != null;
@@ -110,12 +110,15 @@ window.ShamsTV = {
     const secs = ((menu && menu.sections) || []).filter((s) => Number(s.tv_screen) === n);
     const logo = (file, cls) => '<img class="' + cls + '" src="' + esc(base + 'brand/' + file) + '" alt="' + esc(store.name_en || '') + '">';
     let html = '';
+    // Where a column ends early, one quiet line closes it ("Dine in or take out").
+    const foot = lab('dine') ? '<div class="foot">' + esc(lab('dine')) + '</div>' : '';
+    const rowCount = secs.reduce((sum, s) => sum + visible(s).length, 0);
 
     if (n === 3) {
       // Every section but the last in the left column; the last one (drinks) above the facts block.
       const blocks = secs.map(section).filter(Boolean);
       const last = blocks.length > 1 ? blocks.pop() : '';
-      html += '<div class="col col-a' + (dense ? ' dense' : '') + '">' + blocks.join('') + '</div>';
+      html += '<div class="col col-a' + (dense ? ' dense' : '') + '">' + blocks.join('') + (dense ? '' : foot) + '</div>';
       html += '<div class="col col-b">' + last +
         '<div class="facts">' +
           '<div class="mark"><div class="qr"><img src="' + esc(base + 'brand/qr-shamsmarket.svg') + '" alt=""></div>' +
@@ -134,11 +137,14 @@ window.ShamsTV = {
     } else {
       html += '<div class="panel">' + logo('logo-full.svg', 'logo') +
         '<div class="shot"><img src="' + esc(base + 'photos/' + PHOTO[n]) + '" alt=""></div></div>';
-      html += '<div class="field">' + secs.map(section).join('') + '</div>';
+      html += '<div class="field">' + secs.map(section).join('') + (rowCount <= 4 ? foot : '') + '</div>';
     }
 
     stage.dataset.screen = n;
     stage.dataset.design = 'red';
     stage.innerHTML = html;
+    // The closing line is only for a column that ends early: where the column is full, it goes.
+    const closing = stage.querySelector('.foot');
+    if (closing && closing.parentNode.scrollHeight > closing.parentNode.clientHeight + 1) closing.remove();
   }
 };

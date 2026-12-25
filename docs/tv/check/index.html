@@ -3,6 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1">
+<!-- Google TV runs in dark mode and a kiosk browser follows it: without this line the WebView repaints light areas dark. -->
+<meta name="color-scheme" content="only light">
 <meta name="robots" content="noindex, nofollow">
 <link rel="icon" href="data:,">
 <title>Shams Market TV check</title>
@@ -202,7 +204,7 @@ footer{position:absolute;left:0;top:688px;width:1672px;height:252px}
 /* Plain old JavaScript on purpose: this page has to run on whatever browser the TV box has. */
 (function () {
   'use strict';
-  var BUILD = '2026-12-24 20:04';
+  var BUILD = '2026-12-24 20:46';
   var JOST_M10 = 810;            /* width of MMMMMMMMMM in Jost at 100 px, measured at build time */
   var W = 1920, H = 1080, POLL_MS = 15000;
   var win = window, doc = document, loc = win.location;
@@ -427,6 +429,7 @@ footer{position:absolute;left:0;top:688px;width:1672px;height:252px}
     if (model) { bits.push(model[1]); }
     if (navigator.deviceMemory) { bits.push(navigator.deviceMemory + ' GB memory'); }
     if (navigator.hardwareConcurrency) { bits.push(navigator.hardwareConcurrency + ' cores'); }
+    try { if (win.matchMedia && win.matchMedia('(prefers-color-scheme: dark)').matches) { bits.push('browser dark mode on'); } } catch (e) {}
     var sw = '';
     try { sw = navigator.serviceWorker && navigator.serviceWorker.controller ? 'a service worker controls this page' : ''; } catch (e) { sw = ''; }
     if (sw) { bits.push(sw); }

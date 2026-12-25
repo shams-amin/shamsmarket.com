@@ -82,7 +82,7 @@ body{margin:0} /* the thin tv.html test page needs this; the live player sets it
 #stage .pp-fa{
   margin-left:auto;padding-left:16px;font-family:var(--font-dari);font-weight:600;font-size:44px;line-height:66px;
 }
-#stage .pp-fa-sub{font-size:32px;font-weight:500;color:var(--pp-desc);margin-right:18px}
+#stage .pp-fa-sub{font-size:32px;font-weight:500;color:var(--pp-desc);margin-right:14px}
 #stage .pp-price{
   flex:none;width:var(--pp-pw);margin-left:var(--pp-pg);text-align:right;
   font-family:var(--font-latin);font-weight:600;font-size:58px;line-height:66px;
@@ -138,7 +138,7 @@ body{margin:0} /* the thin tv.html test page needs this; the live player sets it
 #stage .pp-label{
   font-weight:600;font-size:30px;line-height:40px;letter-spacing:.1em;text-transform:uppercase;color:var(--pp-red);
 }
-#stage .pp-naan{margin-top:16px}
+#stage .pp-naan{margin-top:16px;max-width:400px} /* breaks after "every day", never leaves one word alone */
 #stage .pp-halal{margin-top:10px}
 #stage .pp-fact{font-size:30px;line-height:38px;font-weight:400;color:var(--pp-desc)}
 /* the QR file carries its own quiet zone (4 modules = 32 px). The box trims the right-hand one so the
