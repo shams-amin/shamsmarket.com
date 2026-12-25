@@ -11,8 +11,9 @@
  *
  * On a TV box the start address ends in #kiosk. kiosk-return.js, which every screen loads next to this
  * file, then calls the kiosk app back to the front when something has covered the menu for too long. This
- * player hands it the waiting time from the menu file (settings.kiosk_return_seconds; 0 switches it off)
- * and never changes the address itself: every reload is location.reload(), which keeps the #kiosk.
+ * player hands it the two waiting times from the menu file (settings.kiosk_quick_return_seconds and
+ * settings.kiosk_return_seconds; 0 for the second switches it off) and never changes the address itself:
+ * every reload is location.reload(), which keeps the #kiosk.
  *
  * Plain ES2017, no modules, no dependencies. Works with or without a service worker.
  * URL switches:  ?debug=1  small status box     ?poll=<seconds>  menu poll     ?vpoll=<seconds>  version poll
@@ -79,13 +80,17 @@
 
   // ---------- the TV box helper (kiosk-return.js) ----------
 
-  // settings.kiosk_return_seconds in the menu file: how long a TV box lets something cover the menu before
-  // kiosk-return.js calls the kiosk app back to the front. 0 switches that off. Without a usable number the
-  // helper keeps its own default, and it counts more than 240 as 240: a TV box stops a covered page (every
-  // timer, this player's too) after five minutes, so a longer wait would never come.
+  // Two settings in the menu file say how long a TV box lets something cover the menu before kiosk-return.js
+  // calls the kiosk app back to the front. kiosk_quick_return_seconds is the usual wait; 0 leaves only the
+  // other one. kiosk_return_seconds is the patient wait, for a menu that is covered again soon after it
+  // came back; 0 switches the return off. Without a usable number the helper keeps its own default, and it
+  // counts more than 240 as 240: a TV box stops a covered page (every timer, this player's too) after five
+  // minutes, so a longer wait would never come.
   function applySettings(menu) {
-    var k = (menu && menu.settings) ? menu.settings.kiosk_return_seconds : undefined;
-    window.ShamsKioskSeconds = (typeof k === 'number' && isFinite(k) && k >= 0) ? k : undefined;
+    var set = (menu && menu.settings) ? menu.settings : {};
+    function seconds(k) { return (typeof k === 'number' && isFinite(k) && k >= 0) ? k : undefined; }
+    window.ShamsKioskSeconds = seconds(set.kiosk_return_seconds);
+    window.ShamsKioskQuickSeconds = seconds(set.kiosk_quick_return_seconds);
   }
   // What the helper reports, or null when it is not active (the address does not end in #kiosk).
   function kioskState() {
@@ -379,7 +384,9 @@
     var k = kioskState();
     var kiosk = !k ? 'off, the address has no #kiosk'
       : !k.seconds ? 'switched off (0 seconds)'
-      : 'after ' + k.seconds + ' s   covered for ' + k.hiddenFor + ' s   asked ' + k.tries + '   came back ' + k.returns;
+      : 'after ' + (typeof k.wait === 'number' ? k.wait : k.seconds) + ' s' +
+        (typeof k.quick === 'number' ? ' (quick ' + k.quick + ', patient ' + k.seconds + ')' : '') +
+        '   covered for ' + k.hiddenFor + ' s   asked ' + k.tries + '   came back ' + k.returns;
     box.textContent =
       'design ' + S.cfg.design + '   screen ' + S.cfg.screen + '   build ' + S.cfg.build +
         (S.remoteBuild && S.remoteBuild !== S.cfg.build ? '   (site has ' + S.remoteBuild + ')' : '') + '\n' +

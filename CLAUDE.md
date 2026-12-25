@@ -158,10 +158,13 @@ Edit `docs/tv/data/menu.json` and nothing else. Shams can change this file himse
 - `"sold_out": true` on an item dims it and shows "Sold out" in place of the price. `"hidden": true` takes it off
   the screen. Delete the line to undo either.
 - Set `"version"` at the top to the current time, for example `"2026-12-25T18:30:00Z"`.
-- `"kiosk_return_seconds"` under `"settings"` belongs to the TV boxes, not to the menu: the number of seconds a
-  box lets its home screen cover the menu before the page brings the menu back. It is `180`, and `0` switches
-  that off. More than `240` counts as 240: a box stops a covered page after five minutes, so a longer wait would
-  never come. Leave it alone unless Shams or the TV box setup asks for a change.
+- `"kiosk_quick_return_seconds"` and `"kiosk_return_seconds"` under `"settings"` belong to the TV boxes, not to
+  the menu: how many seconds a box lets its home screen cover the menu before the page brings the menu back. The
+  first (`20`) is the usual wait. The second (`180`) counts when the menu is covered again within two minutes of
+  coming back, because then someone pressed Home on purpose. `0` for the first leaves only the long wait, and
+  `0` for the second switches the return off. More than `240` counts as 240: a box stops a covered page after
+  five minutes, so a longer wait would never come. Leave both alone unless Shams or the TV box setup asks for a
+  change.
 - Keep the file valid JSON with two-space indents. A TV that gets a broken file keeps showing the last good menu,
   so a mistake looks like "nothing changed".
 
@@ -184,7 +187,7 @@ its `README.md` and `live/README.md` explain the build), with a copy on his Mac 
 `~/Claude/Projects/Shams Market Menu`. A change is made there and brought here with
 `scripts/publish-tv-site.sh <path to this repository> <design>`. That script pulls this repository, builds with the
 prices that are live right now (`--prices-from docs/tv/data/menu.json`, so the prices Shams set from his phone and
-the boxes' waiting time are kept), replaces `docs/tv/` except `docs/tv/check/`, and runs `tools/check.py`. Then
+the boxes' waiting times are kept), replaces `docs/tv/` except `docs/tv/check/`, and runs `tools/check.py`. Then
 commit and push as usual.
 
 Do not hand-edit the built files. Each TV keeps an offline copy tied to the build id in `version.json`, so a hand
