@@ -81,7 +81,8 @@
 
   // settings.kiosk_return_seconds in the menu file: how long a TV box lets something cover the menu before
   // kiosk-return.js calls the kiosk app back to the front. 0 switches that off. Without a usable number the
-  // helper keeps its own default.
+  // helper keeps its own default, and it counts more than 240 as 240: a TV box stops a covered page (every
+  // timer, this player's too) after five minutes, so a longer wait would never come.
   function applySettings(menu) {
     var k = (menu && menu.settings) ? menu.settings.kiosk_return_seconds : undefined;
     window.ShamsKioskSeconds = (typeof k === 'number' && isFinite(k) && k >= 0) ? k : undefined;

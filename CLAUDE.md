@@ -159,8 +159,9 @@ Edit `docs/tv/data/menu.json` and nothing else. Shams can change this file himse
   the screen. Delete the line to undo either.
 - Set `"version"` at the top to the current time, for example `"2026-12-25T18:30:00Z"`.
 - `"kiosk_return_seconds"` under `"settings"` belongs to the TV boxes, not to the menu: the number of seconds a
-  box lets its home screen cover the menu before the page brings the menu back. `0` switches that off. Leave it
-  alone unless Shams or the TV box setup asks for a change.
+  box lets its home screen cover the menu before the page brings the menu back. It is `180`, and `0` switches
+  that off. More than `240` counts as 240: a box stops a covered page after five minutes, so a longer wait would
+  never come. Leave it alone unless Shams or the TV box setup asks for a change.
 - Keep the file valid JSON with two-space indents. A TV that gets a broken file keeps showing the last good menu,
   so a mistake looks like "nothing changed".
 
