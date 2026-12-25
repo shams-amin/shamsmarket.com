@@ -1,10 +1,11 @@
 // Kiosk return: on a TV box, the menu page calls its kiosk app back to the front when something
-// has covered it (the Google TV home screen after a press of Home, or by itself after a power cut).
+// has covered it: the Google TV home screen (after a press of Home, or by itself after a power cut),
+// another app, or the kiosk app's own side menu (a press of Back).
 //
 // There are two waits:
-//   quick      20 seconds. The usual case: a stray press of Home, or a home screen nobody asked for.
+//   quick      20 seconds. The usual case: a stray press of Home or Back, or a home screen nobody asked for.
 //   patient   180 seconds. If the menu is covered again within two minutes of calling itself back,
-//             someone is pressing Home on purpose, to reach the box's Settings, and gets three minutes.
+//             someone is doing it on purpose, to reach the box's Settings, and gets three minutes.
 //             It also keeps the page from fighting a home screen that insists.
 //
 // It is active only when the address ends in #kiosk, which the box setup kit adds to the start
@@ -17,25 +18,44 @@
 // The longest wait is 240 seconds, and longer values count as 240: the box's browser stops a covered
 // page's timers after five minutes (measured on Android TV 14 with WebView 113, where a 300 second wait
 // never fired), so a longer wait would never happen.
-// If the app has not come back, the page asks again every 30 seconds until the browser stops it.
 //
-// How it works: a covered page reports document.visibilityState "hidden". The page then loads an
-// intent: address in a hidden frame. The kiosk app (Fully Kiosk Browser with "Open URL Schemes in
-// Other Apps" on, a free setting) answers by starting its own main screen, which puts it in front.
+// How it notices:
+//   another app in front    document.visibilityState is "hidden"
+//   a panel over the menu   the page is still "visible" but has lost the focus. That is the kiosk app's side
+//                           menu, which pushes the menu off to the right, or the app's settings. A page that
+//                           never had the focus is not judged by it.
+// What it does: it loads an intent: address in a hidden frame. The kiosk app (Fully Kiosk Browser with
+// "Open URL Schemes in Other Apps" on, a free setting) answers by starting its own main screen, which brings
+// it to the front and closes its side menu. If that did not help:
+//   another app in front    it asks again every 30 seconds, until the browser stops the page
+//   a panel over the menu   after 30 seconds it asks once for a fresh start of the app's screen. That closes
+//                           the app's settings too, and loads this page anew. Not more than once in ten minutes.
 // If the app does not answer, nothing happens and the page stays as it is.
 (function () {
   var m = /^#kiosk(?:=(\d+))?$/.exec(location.hash);
   if (!m) return;
   var fromHash = m[1] ? parseInt(m[1], 10) : null;
   var INTENT = 'intent:#Intent;component=de.ozerov.fully/.MainActivity;end';
-  var QUICK = 20, PATIENT = 180, LONGEST = 240, AGAIN = 30, SOON = 120;      // seconds
-  var hiddenSince = null, onPurpose = false;      // this covering
+  var FRESH = 'intent:#Intent;launchFlags=0x10008000;component=de.ozerov.fully/.FullyActivity;end';   // new task, cleared
+  var QUICK = 20, PATIENT = 180, LONGEST = 240, AGAIN = 30, SOON = 120, FRESH_GAP = 600;      // seconds
+  var cover = null;                               // while covered: { since, onPurpose, asked }
+  var ended = null;                               // the last covering, and the counts as they were before it ended
   var lastTry = null, backAt = null;              // the last time the page asked, and the last time that worked
   var tries = 0, returns = 0;
 
   // Seconds since the page was loaded. Not the time of day: a box that starts without internet has a wrong
   // clock, which jumps when the internet arrives.
   function now() { return performance.now() / 1000; }
+
+  // Two notes that outlive this page. Browser storage can be missing or refused: then the page remembers less.
+  function read(store, key) { try { return window[store].getItem(key); } catch (e) { return null; } }
+  function write(store, key, value) { try { window[store].setItem(key, value); } catch (e) { /* remembers less */ } }
+  var hadFocus = read('sessionStorage', 'shams-kiosk-focus') === '1';       // before a reload of this page
+  function sinceFresh() {                         // seconds since the last fresh start, by the time of day
+    var s = (Date.now() - Number(read('localStorage', 'shams-kiosk-fresh') || 0)) / 1000;
+    return s >= 0 ? s : Infinity;
+  }
+  if (sinceFresh() < 60) { backAt = now(); returns = 1; }       // this page came out of a fresh start: a return
 
   function number(value, usual) {
     return Math.min(typeof value === 'number' && value >= 0 ? value : usual, LONGEST);
@@ -50,41 +70,66 @@
   function cameBackSoonBefore(t) { return backAt !== null && t - backAt < SOON; }
   // The wait for this covering or, while the menu is in front, for one that would start now.
   function wait(t) {
-    return (hiddenSince === null ? cameBackSoonBefore(t) : onPurpose) ? patient() : quick();
+    return (cover ? cover.onPurpose : cameBackSoonBefore(t)) ? patient() : quick();
   }
 
-  function ask() {
+  // What is over the menu now: 'app', 'panel', or null for nothing.
+  function covering() {
+    if (document.visibilityState === 'hidden') return 'app';
+    if (document.hasFocus()) {
+      if (!hadFocus) { hadFocus = true; write('sessionStorage', 'shams-kiosk-focus', '1'); }
+      return null;
+    }
+    return hadFocus ? 'panel' : null;
+  }
+
+  function ask(address) {
     lastTry = now();
     tries++;
+    cover.asked++;
     var f = document.createElement('iframe');
     f.style.display = 'none';
-    f.src = INTENT;
+    f.src = address;
     document.body.appendChild(f);
     setTimeout(function () { if (f.parentNode) f.parentNode.removeChild(f); }, 5000);
   }
 
   function tick() {
-    var t = now();
-    if (document.visibilityState !== 'hidden') {
-      if (hiddenSince !== null && lastTry !== null && lastTry >= hiddenSince) {   // we were covered, asked, and are back
+    var t = now(), by = covering();
+    if (!by) {
+      if (!cover) return;
+      ended = { cover: cover, at: t, returns: returns, backAt: backAt };
+      if (cover.asked) {                          // we were covered, asked, and are back
         returns++;
         backAt = t;
       }
-      hiddenSince = null;
+      cover = null;
       return;
     }
-    if (hiddenSince === null) {
-      onPurpose = cameBackSoonBefore(t);
-      hiddenSince = t;
+    if (!cover && by === 'panel' && ended && t - ended.at < 1) {
+      // When the app is asked to the front while its settings are open, the page gets the focus for an instant
+      // (50 ms on the virtual TV) and loses it again. That was no return: the same covering goes on.
+      cover = ended.cover;
+      returns = ended.returns;
+      backAt = ended.backAt;
     }
+    if (!cover) cover = { since: t, onPurpose: cameBackSoonBefore(t), asked: 0 };
     var w = wait(t);
-    if (!w || t - hiddenSince < w) return;
-    if (lastTry !== null && lastTry >= hiddenSince && t - lastTry < AGAIN) return;   // asked a moment ago
-    ask();
+    if (!w || t - cover.since < w) return;
+    if (cover.asked && t - lastTry < AGAIN) return;     // asked a moment ago
+    if (by === 'app' || !cover.asked) {
+      ask(INTENT);
+    } else if (cover.asked === 1 && sinceFresh() >= FRESH_GAP) {
+      write('localStorage', 'shams-kiosk-fresh', String(Date.now()));
+      ask(FRESH);
+    }
   }
 
   document.addEventListener('visibilitychange', tick);
+  window.addEventListener('blur', tick);
+  window.addEventListener('focus', tick);
   setInterval(tick, 5000);
+  tick();
   window.ShamsKiosk = {
     state: function () {
       var t = now();
@@ -92,7 +137,8 @@
         seconds: patient(),
         quick: quick(),
         wait: wait(t),                              // the one that counts for this covering, or for the next
-        hiddenFor: hiddenSince === null ? 0 : Math.round(t - hiddenSince),
+        hiddenFor: cover ? Math.round(t - cover.since) : 0,
+        by: covering(),                             // what is over the menu now: 'app', 'panel' or null
         tries: tries,
         returns: returns
       };
