@@ -1,5 +1,5 @@
 {
-  "build": "20261225-050748-ad0f",
+  "build": "20261225-060935-8e5b",
   "files": [
     "1/",
     "2/",
@@ -19,6 +19,7 @@
     "fonts/noto-nastaliq-urdu-latin-wght-normal.woff2",
     "fonts/vazirmatn-arabic-wght-normal.woff2",
     "fonts/vazirmatn-latin-wght-normal.woff2",
+    "kiosk-return.js",
     "live.js",
     "photos/lamb-kabob-tall.jpg",
     "photos/qabuli-palaw.jpg",

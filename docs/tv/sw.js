@@ -11,7 +11,7 @@
  * The cache is named after the build. A new build installs next to the old one, takes over, and the old
  * cache is deleted. scripts/build-tv-site.mjs writes the build id into the line below.
  */
-var BUILD = "20261225-050748-ad0f";
+var BUILD = "20261225-060935-8e5b";
 var PREFIX = 'shams-tv-';
 var CACHE = PREFIX + BUILD;
 var SCOPE = new URL('./', self.location.href);          // https://host/tv/

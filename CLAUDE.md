@@ -142,10 +142,12 @@ theme overrides some of them in the two blocks just below. Change a value there 
 ## The TV menu screens (`docs/tv/`)
 
 The store's three menu TVs each have a small box with a kiosk browser parked on one address:
-`https://www.shamsmarket.com/tv/1/`, `/tv/2/` and `/tv/3/` (with the slash at the end). `/tv/` is a front page with
-links, `/tv/admin/` is the phone page Shams uses to change prices, `/tv/preview/<design>/<screen>/` shows the other
-designs, and `/tv/check/` is a test card for setting up a box. Every one of these pages is marked
-`noindex, nofollow`, nothing on the site links to them, and they are not in the sitemap. Keep it that way.
+`https://www.shamsmarket.com/tv/1/`, `/tv/2/` and `/tv/3/` (with the slash at the end). On a box the address also ends
+in `#kiosk`, as in `/tv/1/#kiosk`. That switches on the part of the page that brings the menu back to the front when
+the box's own home screen has covered it; in any other browser it does nothing. `/tv/` is a front page with links,
+`/tv/admin/` is the phone page Shams uses to change prices, `/tv/preview/<design>/<screen>/` shows the other designs,
+and `/tv/check/` is a test card for setting up a box. Every one of these pages is marked `noindex, nofollow`, nothing
+on the site links to them, and they are not in the sitemap. Keep it that way.
 
 ### Changing a price, or marking a dish sold out or hidden
 
@@ -156,6 +158,9 @@ Edit `docs/tv/data/menu.json` and nothing else. Shams can change this file himse
 - `"sold_out": true` on an item dims it and shows "Sold out" in place of the price. `"hidden": true` takes it off
   the screen. Delete the line to undo either.
 - Set `"version"` at the top to the current time, for example `"2026-12-25T18:30:00Z"`.
+- `"kiosk_return_seconds"` under `"settings"` belongs to the TV boxes, not to the menu: the number of seconds a
+  box lets its home screen cover the menu before the page brings the menu back. `0` switches that off. Leave it
+  alone unless Shams or the TV box setup asks for a change.
 - Keep the file valid JSON with two-space indents. A TV that gets a broken file keeps showing the last good menu,
   so a mistake looks like "nothing changed".
 
@@ -171,14 +176,15 @@ give it, ask him.
 
 ### Everything else in `docs/tv/` is built, not written by hand
 
-The page shells (`1/`, `2/`, `3/`, `preview/`, `index.html`), `live.js`, `sw.js`, `precache.json`, `version.json`,
-`data/fallback.js`, `data/menukit.js`, `admin/`, `designs/`, `fonts/`, `brand/` and `photos/` come out of a build. The
-source is the menu project in Shams's Claude project "Shams Market" (project files, folder `menu/`; its `README.md`
-and `live/README.md` explain the build), with a copy on his Mac in `~/Claude/Projects/Shams Market Menu`. A change
-is made there and brought here with `scripts/publish-tv-site.sh <path to this repository> <design>`. That script
-pulls this repository, builds with the prices that are live right now (`--prices-from docs/tv/data/menu.json`,
-so the prices Shams set from his phone are kept), replaces `docs/tv/` except `docs/tv/check/`, and runs
-`tools/check.py`. Then commit and push as usual.
+The page shells (`1/`, `2/`, `3/`, `preview/`, `index.html`), `live.js`, `kiosk-return.js`, `sw.js`, `precache.json`,
+`version.json`, `data/fallback.js`, `data/menukit.js`, `admin/`, `designs/`, `fonts/`, `brand/` and `photos/` come out
+of a build. The source is the menu project in Shams's Claude project "Shams Market" (project files, folder `menu/`;
+its `README.md` and `live/README.md` explain the build), with a copy on his Mac in
+`~/Claude/Projects/Shams Market Menu`. A change is made there and brought here with
+`scripts/publish-tv-site.sh <path to this repository> <design>`. That script pulls this repository, builds with the
+prices that are live right now (`--prices-from docs/tv/data/menu.json`, so the prices Shams set from his phone and
+the boxes' waiting time are kept), replaces `docs/tv/` except `docs/tv/check/`, and runs `tools/check.py`. Then
+commit and push as usual.
 
 Do not hand-edit the built files. Each TV keeps an offline copy tied to the build id in `version.json`, so a hand
 edit does not reach the screens, and the next build would undo it.

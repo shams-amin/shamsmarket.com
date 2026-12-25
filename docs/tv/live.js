@@ -9,6 +9,11 @@
  *   - once a night, around 4:30, the page reloads itself if the site can be reached.
  * It never shows an error and never goes blank on purpose: whatever was last good stays on the glass.
  *
+ * On a TV box the start address ends in #kiosk. kiosk-return.js, which every screen loads next to this
+ * file, then calls the kiosk app back to the front when something has covered the menu for too long. This
+ * player hands it the waiting time from the menu file (settings.kiosk_return_seconds; 0 switches it off)
+ * and never changes the address itself: every reload is location.reload(), which keeps the #kiosk.
+ *
  * Plain ES2017, no modules, no dependencies. Works with or without a service worker.
  * URL switches:  ?debug=1  small status box     ?poll=<seconds>  menu poll     ?vpoll=<seconds>  version poll
  */
@@ -72,6 +77,21 @@
     return count ? '' : 'no items';
   }
 
+  // ---------- the TV box helper (kiosk-return.js) ----------
+
+  // settings.kiosk_return_seconds in the menu file: how long a TV box lets something cover the menu before
+  // kiosk-return.js calls the kiosk app back to the front. 0 switches that off. Without a usable number the
+  // helper keeps its own default.
+  function applySettings(menu) {
+    var k = (menu && menu.settings) ? menu.settings.kiosk_return_seconds : undefined;
+    window.ShamsKioskSeconds = (typeof k === 'number' && isFinite(k) && k >= 0) ? k : undefined;
+  }
+  // What the helper reports, or null when it is not active (the address does not end in #kiosk).
+  function kioskState() {
+    var K = window.ShamsKiosk;
+    try { return (K && typeof K.state === 'function') ? K.state() : null; } catch (e) { return null; }
+  }
+
   // ---------- drawing ----------
 
   // The size of the glass in CSS px. Never ask the window: the Android TV kiosk browser (WebView) answers
@@ -113,6 +133,7 @@
       return false;
     }
     S.menu = menu;
+    applySettings(menu);
     S.menuJson = JSON.stringify(menu);
     S.menuVersion = String(menu.version == null ? '' : menu.version);
     S.source = source;
@@ -354,6 +375,10 @@
       (document.body || document.documentElement).appendChild(box);
     }
     var sw = (navigator.serviceWorker && navigator.serviceWorker.controller) ? 'on' : 'off';
+    var k = kioskState();
+    var kiosk = !k ? 'off, the address has no #kiosk'
+      : !k.seconds ? 'switched off (0 seconds)'
+      : 'after ' + k.seconds + ' s   covered for ' + k.hiddenFor + ' s   asked ' + k.tries + '   came back ' + k.returns;
     box.textContent =
       'design ' + S.cfg.design + '   screen ' + S.cfg.screen + '   build ' + S.cfg.build +
         (S.remoteBuild && S.remoteBuild !== S.cfg.build ? '   (site has ' + S.remoteBuild + ')' : '') + '\n' +
@@ -361,7 +386,8 @@
       'last good fetch ' + (S.lastOkAt ? new Date(S.lastOkAt).toLocaleTimeString() : 'never') + '   misses in a row ' + S.fails + '\n' +
       'last error ' + (S.lastError || 'none') + '\n' +
       'viewport ' + S.viewW + ' x ' + S.viewH + '   scale ' + (Math.round(S.scale * 1000) / 1000) +
-        '   ' + (isOnline() ? 'online' : 'offline') + '   worker ' + sw + '   wake lock ' + (S.wake ? 'on' : 'off');
+        '   ' + (isOnline() ? 'online' : 'offline') + '   worker ' + sw + '   wake lock ' + (S.wake ? 'on' : 'off') + '\n' +
+      'kiosk return ' + kiosk;
   }
 
   function seconds(params, name, fallback) {
@@ -468,7 +494,8 @@
         design: S.cfg && S.cfg.design, screen: S.cfg && S.cfg.screen, build: S.cfg && S.cfg.build,
         remoteBuild: S.remoteBuild, menuVersion: S.menuVersion, source: S.source, renders: S.renders,
         lastOkAt: S.lastOkAt, lastError: S.lastError, fails: S.fails, scale: S.scale,
-        viewW: S.viewW, viewH: S.viewH, pollS: S.pollS, vpollS: S.vpollS, reloadsAsked: S.reloadsAsked
+        viewW: S.viewW, viewH: S.viewH, pollS: S.pollS, vpollS: S.vpollS, reloadsAsked: S.reloadsAsked,
+        kiosk: kioskState()
       };
     }
   };

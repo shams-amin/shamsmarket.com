@@ -1,10 +1,11 @@
 {
-  "_about": "LIVE menu of the Shams Market TV screens. The screens read this file about once a minute. It is changed by the phone page (/tv/admin/) and by scripts/menu-set.mjs; prices are plain numbers. Optional per item: \"sold_out\": true (dimmed, Sold out in place of the price) and \"hidden\": true (not shown). Keep 2-space JSON.",
-  "version": "2026-12-25T05:07:48Z",
+  "_about": "LIVE menu of the Shams Market TV screens. The screens read this file about once a minute. It is changed by the phone page (/tv/admin/) and by scripts/menu-set.mjs; prices are plain numbers. Optional per item: \"sold_out\": true (dimmed, Sold out in place of the price) and \"hidden\": true (not shown). settings.kiosk_return_seconds is how long a TV box waits before it brings the menu back to the front after something covered it; 0 switches that off. Keep 2-space JSON.",
+  "version": "2026-12-25T06:09:35Z",
   "currency": "USD",
   "settings": {
     "show_dollar": false,
-    "fa_print_digits": "persian"
+    "fa_print_digits": "persian",
+    "kiosk_return_seconds": 300
   },
   "store": {
     "name_en": "Shams Market",
