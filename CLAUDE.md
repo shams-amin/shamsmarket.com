@@ -53,6 +53,7 @@ To undo a change, `git revert` the commit and push. The page returns to how it w
 | `docs/img/` | The photos, each in a large and a small size. |
 | `docs/404.html` | The page shown for an address that does not exist. Its styles are inside the file. |
 | `docs/shop/`, `docs/product-page/` | Addresses from the old website. Each one sends the visitor to the new page. |
+| `docs/tv/` | The menus on the three TVs in the store, the phone page that changes their prices, and a check page for setting up a TV. Not part of the public page. See "The TV menu screens" below before touching anything in it. |
 | `docs/CNAME`, `docs/.nojekyll` | Files GitHub Pages needs. Do not change, move or delete them. |
 | `docs/robots.txt`, `docs/sitemap.xml` | For search engines. |
 | `docs/google4219baa0cb6fee68.html` | Proves to Google Search Console that Shams owns the site. Do not change, rename or delete it. |
@@ -137,6 +138,56 @@ Google than stock photos, so swap them in whenever Shams sends some.
 
 These are named values at the top of `docs/assets/site.css` (for example `--red`, `--black`, `--sans`). The dark
 theme overrides some of them in the two blocks just below. Change a value there and it changes everywhere.
+
+## The TV menu screens (`docs/tv/`)
+
+The store's three menu TVs each have a small box with a kiosk browser parked on one address:
+`https://www.shamsmarket.com/tv/1/`, `/tv/2/` and `/tv/3/` (with the slash at the end). `/tv/` is a front page with
+links, `/tv/admin/` is the phone page Shams uses to change prices, `/tv/preview/<design>/<screen>/` shows the other
+designs, and `/tv/check/` is a test card for setting up a box. Every one of these pages is marked
+`noindex, nofollow`, nothing on the site links to them, and they are not in the sitemap. Keep it that way.
+
+### Changing a price, or marking a dish sold out or hidden
+
+Edit `docs/tv/data/menu.json` and nothing else. Shams can change this file himself from `/tv/admin/`, so pull first.
+
+- A price is a plain number: `"price": 16` or `"price": 9.99`. The three burgers share one price, `"price_all"` on
+  their section.
+- `"sold_out": true` on an item dims it and shows "Sold out" in place of the price. `"hidden": true` takes it off
+  the screen. Delete the line to undo either.
+- Set `"version"` at the top to the current time, for example `"2026-12-25T18:30:00Z"`.
+- Keep the file valid JSON with two-space indents. A TV that gets a broken file keeps showing the last good menu,
+  so a mistake looks like "nothing changed".
+
+Commit to `main` and push as usual. The TVs read the file about once a minute and GitHub's servers can hold the
+old copy for a short while, so the change is on the screens a minute or two after the push. To check, open
+`https://www.shamsmarket.com/tv/data/menu.json?v=2` (any new value after `v=`), then
+`https://www.shamsmarket.com/tv/1/?debug=1`: the box in the corner shows the menu version that screen has.
+Tell Shams what changed and that the TVs follow within a minute or two.
+
+A new dish, a change of wording or of a Dari name, a photo, or a different design is not a change to this file
+alone: see the next part. The rule about Dari names applies here too: if a new dish needs one and Shams did not
+give it, ask him.
+
+### Everything else in `docs/tv/` is built, not written by hand
+
+The page shells (`1/`, `2/`, `3/`, `preview/`, `index.html`), `live.js`, `sw.js`, `precache.json`, `version.json`,
+`data/fallback.js`, `data/menukit.js`, `admin/`, `designs/`, `fonts/`, `brand/` and `photos/` come out of a build. The
+source is the menu project in Shams's Claude project "Shams Market" (project files, folder `menu/`; its `README.md`
+and `live/README.md` explain the build), with a copy on his Mac in `~/Claude/Projects/Shams Market Menu`. A change
+is made there, built with `node scripts/build-tv-site.mjs --live <design> --previews charcoal,paper,red --menu
+<the current docs/tv/data/menu.json>`, and the result replaces `docs/tv/` except `docs/tv/check/`. Passing the
+current `menu.json` to the build keeps the prices Shams set from his phone.
+
+Do not hand-edit the built files. Each TV keeps an offline copy tied to the build id in `version.json`, so a hand
+edit does not reach the screens, and the next build would undo it.
+
+`docs/tv/check/` (`index.html` and `stamp.json`) is the test card. It is self-contained and is not touched by the
+build.
+
+The rules of this file apply in `docs/tv/` as well: no photo with a person in it, none from the store's Google
+listing or the old website, the source of every photo in `README.md`, and Persian letters in Dari text.
+`tools/check.py` does not look inside `docs/tv/`; the build has its own checks.
 
 ## Search (SEO)
 

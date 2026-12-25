@@ -1,0 +1,149 @@
+/* Shams Market TV, direction "paper": an editorial menu on warm paper under one black band.
+   Every rule is scoped under #stage. Units are px. Fonts come from fonts/fonts.css.
+   Grid (1920 x 1080): side margins 96, top and bottom 54. Band 0-234 (228 black, then a 6 px deep red
+   rule). Screens 1 and 2: list 1140 wide,
+   gutter 64, photograph 620 wide and flush to the edge. Screen 3: columns 812 and 836, gutter 80. */
+
+body{margin:0} /* the thin tv.html test page needs this; the live player sets it itself */
+
+#stage{
+  width:1920px;height:1080px;position:relative;overflow:hidden;
+  background:var(--sm-paper,#FBF9F6);color:var(--sm-ink,#1B1716);
+  font-family:var(--font-latin);font-weight:400;font-kerning:normal;
+  -webkit-font-smoothing:antialiased;text-rendering:geometricPrecision;
+  --pp-desc:#4B433E;                 /* darker than --sm-muted: thin grey disappears on a bright TV */
+  --pp-rule:var(--sm-line-strong,#B5AAA0);
+  --pp-red:var(--sm-red-deep,#B21D15);
+  --pp-pg:36px;                      /* gap between the Dari name and the price column */
+}
+#stage *,#stage *::before,#stage *::after{box-sizing:border-box;margin:0;padding:0}
+#stage ul{list-style:none}
+#stage img{display:block}
+#stage h1,#stage h2{font-weight:inherit;font-size:inherit}
+#stage .pp-nw{white-space:nowrap}
+
+/* ---------- the black band ---------- */
+#stage .pp-band{
+  position:absolute;left:0;top:0;width:1920px;height:234px;background:var(--sm-black,#121010);
+  border-bottom:6px solid var(--pp-red);
+  display:flex;align-items:center;justify-content:space-between;padding:0 96px;
+}
+/* the title hangs from the top safe line: its text box starts at y=54, its capitals sit on the band's middle */
+#stage .pp-title{display:flex;align-items:baseline;white-space:nowrap;align-self:flex-start;margin-top:54px}
+#stage .pp-title-en{
+  font-family:var(--font-serif);font-variation-settings:'SOFT' 0,'WONK' 0;font-weight:600;
+  font-size:96px;line-height:120px;letter-spacing:-.012em;color:var(--sm-cream,#F6F1EB);
+}
+#stage .pp-title-fa{
+  font-family:var(--font-dari-naskh);font-weight:700;font-size:74px;line-height:120px;
+  color:var(--sm-dark-muted-strong,#CFC6BE);margin-left:44px;
+}
+#stage .pp-logo{flex:none;height:120px;width:auto}
+
+/* ---------- body ---------- */
+#stage .pp-body{position:absolute;left:0;top:234px;width:1920px;height:846px}
+#stage .pp-col{position:absolute;top:0;height:846px;display:flex;flex-direction:column}
+
+/* screens 1 and 2: list on paper, photograph flush to the edge */
+#stage .pp-feature .pp-col-list{left:96px;width:1140px;padding:12px 0 58px}
+#stage .pp-feature .pp-photo{
+  position:absolute;left:1300px;top:0;width:620px;height:846px;overflow:hidden;background:var(--sm-media,#E9E3DC);
+}
+#stage .pp-feature .pp-photo img{width:100%;height:100%;object-fit:cover}
+#stage .pp-mirror .pp-col-list{left:684px}
+#stage .pp-mirror .pp-photo{left:0}
+
+/* ---------- lists and rows ---------- */
+#stage .pp-list{display:flex;flex-direction:column}
+#stage .pp-full{flex:1 1 auto;min-height:0}
+#stage .pp-row{
+  display:flex;flex-direction:column;justify-content:center;border-top:2px solid var(--pp-rule);
+}
+#stage .pp-row:first-child{border-top:0}
+#stage .pp-full .pp-row{flex:1 1 auto}
+#stage .pp-plain .pp-row{min-height:82px}
+
+#stage .pp-kick{
+  display:flex;justify-content:space-between;align-items:baseline;height:38px;
+  padding-right:calc(var(--pp-pw) + var(--pp-pg));
+}
+#stage .pp-badge{
+  font-weight:600;font-size:30px;line-height:38px;letter-spacing:.1em;text-transform:uppercase;color:var(--pp-red);
+}
+#stage .pp-badge-fa{
+  font-family:var(--font-dari);font-weight:700;font-size:32px;line-height:38px;color:var(--pp-red);
+}
+#stage .pp-l1{display:flex;align-items:baseline;white-space:nowrap}
+#stage .pp-en{
+  font-family:var(--font-serif);font-variation-settings:'SOFT' 0,'WONK' 0;font-weight:600;
+  font-size:58px;line-height:66px;letter-spacing:-.006em;
+}
+#stage .pp-sub{font-size:32px;font-weight:400;color:var(--pp-desc);margin-left:18px}
+#stage .pp-fa{
+  margin-left:auto;padding-left:16px;font-family:var(--font-dari);font-weight:600;font-size:44px;line-height:66px;
+}
+#stage .pp-fa-sub{font-size:32px;font-weight:500;color:var(--pp-desc);margin-right:18px}
+#stage .pp-price{
+  flex:none;width:var(--pp-pw);margin-left:var(--pp-pg);text-align:right;
+  font-family:var(--font-latin);font-weight:600;font-size:58px;line-height:66px;
+  font-variant-numeric:tabular-nums lining-nums;
+}
+#stage .pp-cur{font-size:.56em;vertical-align:.58em;margin-right:.06em}
+/* "Sold out" takes the place of the price and may fold onto two lines inside the price column */
+#stage .pp-price.pp-soldout{font-size:30px;line-height:32px;letter-spacing:.02em;white-space:normal;align-self:center}
+#stage .pp-l2{display:flex;align-items:baseline}
+#stage .pp-desc{flex:1 1 auto;font-size:34px;line-height:42px;font-weight:400;color:var(--pp-desc)}
+#stage .pp-unit{flex:none;margin-left:24px;font-size:30px;line-height:42px;font-weight:500;color:var(--pp-desc)}
+#stage .is-out{opacity:.45}
+
+/* ---------- screen 3: two columns ---------- */
+#stage .pp-two{--pp-pg:28px}
+#stage .pp-two .pp-col-a{left:96px;width:812px;padding:24px 0 58px}
+#stage .pp-two .pp-col-b{left:988px;width:836px;padding:12px 0 58px}
+#stage .pp-lead{flex:none;max-width:650px;margin-bottom:10px}
+#stage .pp-group{display:flex;align-items:stretch;flex:none}
+#stage .pp-group .pp-list{flex:1 1 auto;min-width:0}
+#stage .pp-shared{
+  flex:none;display:flex;align-items:center;margin:14px 0 14px 20px;padding-left:20px;
+  border-left:2px solid var(--pp-rule);
+}
+#stage .pp-shared .pp-price{width:auto;margin-left:0}
+
+#stage .pp-sec{flex:none}
+#stage .pp-sec + .pp-sec{margin-top:26px}
+#stage .pp-sec:last-child:not(.pp-sec-solo){flex:1 1 auto;display:flex;flex-direction:column;min-height:0}
+#stage .pp-sec:last-child:not(.pp-sec-solo) .pp-list{flex:1 1 auto}
+#stage .pp-sec:last-child:not(.pp-sec-solo) .pp-row{flex:1 1 auto;max-height:104px}
+#stage .pp-h2{display:flex;align-items:baseline;white-space:nowrap}
+#stage .pp-h2-en{
+  font-family:var(--font-serif);font-variation-settings:'SOFT' 0,'WONK' 0;font-weight:600;
+  font-size:84px;line-height:104px;letter-spacing:-.012em;color:var(--pp-red);
+}
+#stage .pp-h2-fa{
+  font-family:var(--font-dari-naskh);font-weight:700;font-size:64px;line-height:104px;color:var(--pp-red);margin-left:36px;
+}
+#stage .pp-sec > .pp-h2{border-bottom:3px solid var(--pp-red)}
+#stage .pp-solo .pp-price{margin-left:auto}
+#stage .pp-solo .pp-desc{display:block}
+
+/* store facts */
+#stage .pp-facts{flex:none;margin-top:auto;border-top:3px solid var(--pp-red);padding-top:16px}
+#stage .pp-facts-top{display:flex;justify-content:space-between;align-items:flex-start}
+#stage .pp-facts-text{flex:1 1 auto;padding-right:32px;padding-top:14px}
+#stage .pp-web{
+  font-family:var(--font-serif);font-variation-settings:'SOFT' 0,'WONK' 0;font-weight:600;
+  font-size:52px;line-height:60px;letter-spacing:-.006em;
+}
+#stage .pp-phone{font-size:40px;line-height:54px;font-weight:500;font-variant-numeric:tabular-nums lining-nums}
+#stage .pp-label{
+  font-weight:600;font-size:30px;line-height:40px;letter-spacing:.1em;text-transform:uppercase;color:var(--pp-red);
+}
+#stage .pp-naan{margin-top:16px}
+#stage .pp-halal{margin-top:10px}
+#stage .pp-fact{font-size:30px;line-height:38px;font-weight:400;color:var(--pp-desc)}
+/* the QR file carries its own quiet zone (4 modules = 32 px). The box trims the right-hand one so the
+   modules end on the column edge; the empty paper of the gutter is the quiet zone there. */
+#stage .pp-qrbox{flex:none;width:264px;height:296px;overflow:hidden}
+#stage .pp-qr{width:296px;height:296px}
+#stage .pp-cater{margin-top:6px}
+#stage .pp-cater .pp-label{margin-right:10px}

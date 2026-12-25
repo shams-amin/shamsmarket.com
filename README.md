@@ -46,3 +46,23 @@ None of them shows the store itself.
 | `kitchen` | Kabob skewers over charcoal | litoon dev | https://unsplash.com/photos/meat-skewers-cooking-over-glowing-hot-coals-zk2lkQZEkGc |
 
 The logo was redrawn as a vector from the store's window decal and storefront sign.
+
+## TV menu screens
+
+The menus on the three TVs in the store are web pages in `docs/tv/`. Each TV opens one address and stays on it:
+`/tv/1/`, `/tv/2/` and `/tv/3/`. `https://www.shamsmarket.com/tv/` has links to all of them, to the phone page
+that changes prices (`/tv/admin/`), and to the other designs. Nothing on the website links to these pages and
+search engines are told to leave them out. [`CLAUDE.md`](CLAUDE.md) explains how a price is changed and how the
+pages are built.
+
+The photos on the TV screens are stock photos that stand in until the store's own are taken. The two from Pexels
+are used under the Pexels License and the one from Unsplash under the Unsplash License; both allow business use.
+None of them shows the store itself.
+
+| File | Shows | Photographer | Source |
+| --- | --- | --- | --- |
+| `tv/photos/lamb-kabob-tall.jpg` | Lamb skewers on a charcoal grill | Mohamed Olwy | https://www.pexels.com/photo/delicious-grilled-meat-skewers-on-barbecue-37058646/ |
+| `tv/photos/qabuli-palaw.jpg` | Qabuli palaw with a lamb shank on a steel platter | Efrem Efre | https://www.pexels.com/photo/delicious-lamb-pilaf-with-vegetables-on-a-platter-36949137/ |
+| `tv/photos/kabob-platter.jpg` | Lamb and chicken skewers on naan with grilled tomatoes | Maryam Jahanmehr | https://unsplash.com/photos/fried-food-on-blue-and-white-ceramic-plate-JLfRLo-33CQ |
+
+The extra typefaces in `docs/tv/fonts` are under the SIL Open Font License (`docs/tv/fonts/licenses`).

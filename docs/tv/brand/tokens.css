@@ -1,0 +1,53 @@
+/* Shams Market brand tokens.
+   Colours come from the store website (brand/site-reference.css) and from the logo artwork.
+   Load this file, then fonts/fonts.css (font stacks live there as --font-*). */
+:root {
+  /* ---- core ---- */
+  --sm-black: #121010;        /* the logo's own ground */
+  --sm-red: #D5281F;          /* brand red: panels, bars, large type */
+  --sm-red-deep: #B21D15;     /* deeper red: grounds, pressed states, the on-light logo keyline */
+  --sm-white: #FFFFFF;
+  --sm-paper: #FBF9F6;        /* light ground */
+  --sm-ink: #1B1716;          /* text on light grounds */
+  --sm-cream: #F6F1EB;        /* text on dark grounds, warm light panels */
+  --sm-gold: #F2B824;         /* accent: badges, prices on black. Never text on paper */
+  --sm-green: #0E8A45;        /* the green of the logo wave: sparingly */
+
+  /* ---- text and rules on LIGHT grounds (paper, cream) ---- */
+  --sm-muted: #675E58;        /* descriptions */
+  --sm-red-text: #C3241B;     /* the red for TEXT on paper */
+  --sm-line: #E7E0D8;         /* hairlines */
+  --sm-line-strong: #B5AAA0;  /* rules, dotted leaders */
+  --sm-media: #E9E3DC;        /* tone behind photos */
+  --sm-ok: #12884A;
+
+  /* ---- text and rules on DARK grounds (black) ---- */
+  --sm-dark-surface: #1B1817; /* raised panel on black */
+  --sm-dark-ink: #F6F1EB;     /* same as cream */
+  --sm-dark-muted: #BBB0A8;   /* descriptions */
+  --sm-dark-muted-strong: #CFC6BE;
+  --sm-dark-red-text: #FF8474;/* the red for TEXT on black */
+  --sm-dark-line: #352E2A;
+  --sm-dark-line-strong: #6E625B;
+  --sm-dark-media: #2A2422;
+  --sm-dark-ok: #46D38A;
+
+  /* ---- logo artwork colours, for reference only: never recolour the logo ---- */
+  --sm-logo-salmon: #F9B4A3;
+  --sm-logo-coral: #F28676;
+  --sm-logo-vermilion: #E4472F;
+  --sm-logo-wave-black: #151515;
+  --sm-logo-wave-red: #D9281E;
+  --sm-logo-wave-green: #0E8A45;
+}
+
+/* Contrast ratios (WCAG; 4.5 is the floor for body text, 3 for large type of 24px+ or bold 19px+):
+     on paper #FBF9F6   ink 16.9   muted 6.0   red-text 5.6   red 4.8   red-deep 6.5   green 4.2   gold 1.7 (no)
+     on cream #F6F1EB   ink 15.8   muted 5.6   red-text 5.2
+     on black #121010   white 19.0   cream 16.9   gold 10.5   dark-muted-strong 11.3   dark-muted 8.9
+                        dark-red-text 8.0   green 4.3   red 3.8 (large type only)   red-deep 2.8 (no text)
+     on red #D5281F     white 5.1   cream 4.5   black 3.8 (large only)   gold 2.8 (no)
+     on red-deep #B21D15  white 6.8   cream 6.1   gold 3.8 (large only)   black 2.8 (no)
+     on gold #F2B824    black 10.5   ink 9.9
+   So: small red text on black must be --sm-dark-red-text, not --sm-red; gold carries prices on black
+   but never on paper or on red; on the reds, type is white or cream. */

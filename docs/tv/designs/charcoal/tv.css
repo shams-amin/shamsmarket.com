@@ -1,0 +1,117 @@
+/* Shams Market TV menu, design "charcoal". Every rule lives under #stage; px only.
+   Fonts come from fonts/fonts.css, colours from brand/tokens.css.
+
+   Grid (1920 x 1080): side margins 96, top/bottom 54. Header baseline y=166, red rule y=198,
+   lists start y=201. Type scale: 80 title / 58 name and price / 46 Dari name / 34 description /
+   30 small. Screen 1: photo 0-848, list 848-1824. Screen 2: list 96-1026, platter to the right.
+   Screen 3: columns 96-956 and 1020-1824, store facts along the foot. */
+
+body{margin:0} /* the thin tv.html test page needs this; the live player sets it itself */
+#stage{width:1920px;height:1080px;position:relative;overflow:hidden;background:var(--sm-black);color:var(--sm-cream);
+  font-family:var(--font-latin);font-weight:400;font-size:34px;line-height:1.25;text-align:left;
+  font-variant-numeric:tabular-nums lining-nums;-webkit-font-smoothing:antialiased}
+#stage *,#stage *::before,#stage *::after{box-sizing:border-box}
+#stage h1,#stage h2,#stage p,#stage ul,#stage li{margin:0;padding:0;list-style:none;font-size:inherit;font-weight:inherit}
+#stage img{display:block}
+#stage .ch{position:absolute;left:0;top:0;width:1920px;height:1080px}
+
+/* ---------- header: English title, Dari title in nastaliq beside it, the mark ---------- */
+#stage .ch-head{position:absolute;top:0;height:198px;left:96px;right:96px}
+#stage .ch-titles{display:flex;align-items:baseline;white-space:nowrap}
+#stage .ch-head .ch-titles{position:absolute;left:0;top:49px}
+#stage .ch-head .ch-titles--end{left:auto;right:0}
+#stage .ch-title{font-weight:600;font-size:80px;line-height:80px;letter-spacing:.08em;text-transform:uppercase;color:var(--sm-cream)}
+#stage .ch-title-fa{font-family:var(--font-dari-nastaliq-alt);font-weight:600;font-size:60px;line-height:2.6;
+  margin-left:30px;color:var(--sm-dark-muted-strong)}
+#stage .ch-mark{position:absolute;right:0;top:121px;height:48px;width:auto}
+#stage .ch-rule{position:absolute;left:0;right:0;top:198px;height:3px;background:var(--sm-red)}
+
+/* ---------- lists ---------- */
+#stage .ch-col{position:absolute;top:201px;bottom:58px;display:flex;flex-direction:column}
+#stage .ch-item{padding:14px 0}
+#stage .ch-item + .ch-item,
+#stage .ch-list + .ch-list{border-top:2px solid var(--sm-dark-line-strong)}
+#stage .ch-line{display:grid;grid-template-columns:minmax(0,1fr) auto auto;column-gap:28px;align-items:baseline}
+#stage .ch-en{white-space:nowrap}
+#stage .ch-name{font-weight:600;font-size:58px;line-height:64px;color:var(--sm-cream)}
+#stage .ch-sub{font-size:34px;color:var(--sm-dark-muted-strong);margin-left:16px}
+#stage .ch-fa{font-family:var(--font-dari);font-weight:600;font-size:46px;line-height:1.4;white-space:nowrap;
+  text-align:right;color:var(--sm-dark-muted-strong)}
+#stage .ch-price{font-weight:500;font-size:58px;line-height:64px;min-width:var(--pw);margin-left:12px;
+  text-align:right;white-space:nowrap;color:var(--sm-cream)}
+#stage .ch-unit{font-weight:400;font-size:34px;margin-left:12px;color:var(--sm-dark-muted-strong)}
+#stage .ch-desc{font-size:34px;line-height:42px;color:var(--sm-dark-muted-strong)}
+#stage .ch-badge{display:block;font-weight:600;font-size:30px;line-height:36px;letter-spacing:.1em;
+  text-transform:uppercase;color:var(--sm-dark-red-text)}
+#stage .ch-badge--inline{display:inline;margin-left:22px}
+#stage .ch-note{margin-top:auto;padding-top:14px;border-top:2px solid var(--sm-dark-line-strong);
+  font-size:30px;line-height:38px;color:var(--sm-dark-muted-strong)}
+/* a sixth item still fits: rows close up and the foot line gives way */
+#stage .ch--dense .ch-item{padding:6px 0}
+#stage .ch--dense .ch-note{display:none}
+
+/* sold out: the row stays, dimmed, the label takes the price's place */
+#stage .is-out{opacity:.45}
+#stage .ch-price--out{font-weight:600;font-size:30px;min-width:0;margin-left:0}
+
+/* one description, several names, one price (the Afghan burgers) */
+#stage .ch-group-body{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:stretch}
+#stage .ch-gitem{padding:2px 0}
+#stage .ch-group--once .ch-line{grid-template-columns:minmax(0,1fr) auto}
+#stage .ch-group-price{display:flex;align-items:center;margin-left:34px;padding-left:34px;
+  border-left:2px solid var(--sm-dark-line-strong)}
+#stage .ch-group-price .ch-price{margin-left:0}
+#stage .ch-group .ch-desc{margin-top:8px}
+
+/* a second title inside a column (Drinks) */
+#stage .ch-subhead{position:relative;height:118px;border-bottom:2px solid var(--sm-dark-line-strong)}
+#stage .ch-subhead .ch-titles{position:absolute;left:0;top:-25px}
+#stage .ch-list--snug .ch-item{padding:9px 0}
+#stage .ch-list--tight .ch-item{padding:4px 0}
+#stage .ch-list--snug .ch-price,#stage .ch-list--tight .ch-price{margin-left:4px}
+#stage .ch-list--snug .ch-item:first-child,#stage .ch-list--tight .ch-item:first-child{padding-top:16px}
+
+/* ---------- photographs: edges melt into the ground with plain gradients ---------- */
+#stage .ch-photo{position:absolute;overflow:hidden}
+#stage .ch-photo img{position:absolute;left:0;top:0;width:100%;height:100%;object-fit:cover}
+#stage .ch-photo::after{content:"";position:absolute;left:0;top:0;width:100%;height:100%}
+
+/* ---------- screen 1: kabobs ---------- */
+#stage .ch--s1 .ch-head{left:848px}
+#stage .ch--s1 .ch-rule{left:848px}
+#stage .ch--s1 .ch-col{left:848px;width:976px}
+#stage .ch-photo--lamb{left:0;top:0;width:848px;height:1080px}
+#stage .ch-photo--lamb img{object-position:50% 40%}
+#stage .ch-photo--lamb::after{background:linear-gradient(90deg,rgba(18,16,16,0) 50%,rgba(18,16,16,.45) 68%,rgba(18,16,16,.86) 85%,#121010 97%)}
+
+/* ---------- screen 2: Afghan classics ---------- */
+#stage .ch--s2 .ch-col{left:96px;width:930px}
+#stage .ch-photo--qabuli{left:996px;top:282px;width:960px;height:640px}
+/* the platter's own slate ground fades to the page: an ellipse drawn round the rim, then the edges */
+#stage .ch-photo--qabuli::after{background:
+  linear-gradient(180deg,rgba(18,16,16,0) 95.5%,#121010 100%),
+  linear-gradient(90deg,#121010 0%,rgba(18,16,16,0) 4%,rgba(18,16,16,0) 96%,#121010 100%),
+  radial-gradient(ellipse 48.7% 51.1% at 50.8% 55.9%,rgba(18,16,16,0) 0%,rgba(18,16,16,0) 83%,#121010 100%)}
+
+/* ---------- screen 3: burgers, salad, drinks, the store ---------- */
+#stage .ch--s3 .ch-col{bottom:auto}
+#stage .ch--s3 .ch-col--a{left:96px;width:858px}
+#stage .ch--s3 .ch-col--b{left:1010px;width:814px}
+/* with dollar signs switched on, screen 3 is the tight one: the gutter and the row gaps give way */
+#stage .ch--cur.ch--s3 .ch-col--b{left:994px;width:830px}
+#stage .ch--cur.ch--s3 .ch-line{column-gap:20px}
+#stage .ch-facts{position:absolute;left:96px;right:96px;bottom:58px;height:287px;padding-top:26px;
+  border-top:2px solid var(--sm-dark-line-strong);display:flex;align-items:center}
+#stage .ch-logo{width:500px;height:auto;flex:none}
+#stage .ch-facts-notes{width:420px;margin-left:44px;flex:none}
+#stage .ch-facts-contact{flex:1 1 auto;text-align:right;margin-right:40px}
+#stage .ch-fact{font-size:30px;line-height:36px;color:var(--sm-dark-muted-strong)}
+#stage .ch-fact-strong{font-weight:600;font-size:34px;line-height:44px;color:var(--sm-cream)}
+#stage .ch-fact--alone{margin-top:8px}
+#stage .ch-fact + .ch-fact-strong{margin-top:16px}
+#stage .ch-web{font-weight:600;font-size:48px;line-height:56px;color:var(--sm-cream)}
+#stage .ch-phone{font-weight:500;font-size:44px;line-height:54px;color:var(--sm-cream)}
+#stage .ch-facts-contact .ch-fact{margin-top:10px}
+#stage .ch-qr{width:259px;height:259px;flex:none;background:var(--sm-cream)}
+#stage .ch-qr img{width:259px;height:259px}
+#stage .ch-nb{white-space:nowrap}

@@ -1,0 +1,306 @@
+{
+  "_about": "LIVE menu of the Shams Market TV screens. The screens read this file about once a minute. It is changed by the phone page (/tv/admin/) and by scripts/menu-set.mjs; prices are plain numbers. Optional per item: \"sold_out\": true (dimmed, Sold out in place of the price) and \"hidden\": true (not shown). Keep 2-space JSON.",
+  "version": "2026-12-24.2",
+  "currency": "USD",
+  "settings": {
+    "show_dollar": false,
+    "fa_print_digits": "persian"
+  },
+  "store": {
+    "name_en": "Shams Market",
+    "name_fa": "شمس مارکیت",
+    "tagline_en": "Afghan Bakery, Food & Market",
+    "tagline_fa": "نانوایی، رستورانت و مارکیت افغانی",
+    "phone": "(916) 514-1471",
+    "phone_tel": "+19165141471",
+    "address_line1": "3510 Auburn Blvd #2",
+    "address_line2": "Sacramento, CA 95821",
+    "hours_en": "Open every day, 9 AM to 9 PM",
+    "hours_fa": "هر روز، از ۹ صبح تا ۹ شب",
+    "website": "shamsmarket.com",
+    "website_url": "https://www.shamsmarket.com",
+    "tiktok": "@shams_market"
+  },
+  "labels": {
+    "menu": {
+      "en": "Menu",
+      "fa": "مینوی غذا"
+    },
+    "kitchen": {
+      "en": "Afghan Kitchen",
+      "fa": "آشپزخانهٔ افغانی"
+    },
+    "halal": {
+      "en": "100% Halal",
+      "fa": "صد فیصد حلال"
+    },
+    "naan": {
+      "en": "Naan baked fresh every day in our own bakery",
+      "fa": "نان تازه، هر روز از نانوایی خود ما"
+    },
+    "charcoal": {
+      "en": "Grilled over charcoal",
+      "fa": "کباب زغالی"
+    },
+    "dine": {
+      "en": "Dine in or take out",
+      "fa": "همین‌جا نوش جان کنید یا با خود ببرید"
+    },
+    "catering_title": {
+      "en": "We Cater",
+      "fa": "فرمایش غذا برای محافل"
+    },
+    "catering_text": {
+      "en": "Planning a gathering? Ask at the counter or call (916) 514-1471.",
+      "fa": "برای محافل و مهمانی‌های‌تان غذا آماده می‌کنیم. در دکان بپرسید یا زنگ بزنید."
+    },
+    "each": {
+      "en": "each",
+      "fa": "فی دانه"
+    },
+    "address": {
+      "en": "Address",
+      "fa": "آدرس"
+    },
+    "phone": {
+      "en": "Phone",
+      "fa": "تلیفون"
+    },
+    "hours": {
+      "en": "Hours",
+      "fa": "ساعات کاری"
+    },
+    "website": {
+      "en": "Website",
+      "fa": "ویب‌سایت"
+    },
+    "scan": {
+      "en": "Scan for hours and directions",
+      "fa": "برای آدرس و ساعات کاری سکن کنید"
+    },
+    "sold_out": {
+      "en": "Sold out",
+      "fa": "تمام شد"
+    }
+  },
+  "sections": [
+    {
+      "id": "kabobs",
+      "tv_screen": 1,
+      "en": "Kabobs",
+      "fa": "کباب‌ها",
+      "note_en": "Grilled to order and served with fresh naan from our own bakery.",
+      "note_fa": "تازه برای شما کباب می‌شود و با نان گرم نانوایی خود ما تقدیم می‌گردد.",
+      "items": [
+        {
+          "id": "lamb-kabob",
+          "en": "Lamb Kabob",
+          "fa": "کباب گوسفندی",
+          "price": 16,
+          "badge_en": "House Favorite",
+          "badge_fa": "پرطرفدار",
+          "desc_en": "Tender cubes of lamb marinated in yogurt, garlic, ginger, cumin and lemon, then grilled on the skewer over charcoal.",
+          "short_en": "Yogurt, garlic and cumin marinade, charcoal-grilled",
+          "desc_fa": "تکه‌های نرم گوشت گوسفند، مزه‌دار با ماست، سیر، زنجبیل، زیره و لیمو؛ روی زغال کباب شده.",
+          "short_fa": "مزه‌دار با ماست، سیر و زیره؛ کباب زغالی",
+          "photo": "lamb-kabob"
+        },
+        {
+          "id": "chicken-kabob",
+          "en": "Chicken Kabob",
+          "fa": "کباب مرغ",
+          "price": 16,
+          "desc_en": "Chicken breast in a yogurt marinade with garlic, ginger, lemon and red chili, grilled over charcoal until juicy.",
+          "short_en": "Yogurt, lemon and red chili marinade, charcoal-grilled",
+          "desc_fa": "سینهٔ مرغ، مزه‌دار با ماست، سیر، زنجبیل، لیمو و مرچ سرخ؛ آبدار و زغالی.",
+          "short_fa": "مزه‌دار با ماست، لیمو و مرچ سرخ؛ کباب زغالی",
+          "photo": "chicken-kabob"
+        },
+        {
+          "id": "shami-kabob",
+          "en": "Shami Kabob",
+          "fa": "شامی کباب",
+          "price": 16,
+          "desc_en": "Seasoned ground beef blended with split chickpeas, garlic, ginger, black pepper, cinnamon and clove.",
+          "short_en": "Ground beef and split chickpeas with warm spices",
+          "desc_fa": "گوشت گاو کوفته با دال نخود، سیر، زنجبیل، مرچ سیاه، دارچین و میخک.",
+          "short_fa": "گوشت گاو کوفته با دال نخود و مصاله‌های خوشبو",
+          "photo": "shami-kabob"
+        },
+        {
+          "id": "chapli-kabob",
+          "en": "Chapli Kabob",
+          "fa": "چپلی کباب",
+          "price": 16,
+          "badge_en": "New",
+          "badge_fa": "نو",
+          "desc_en": "Hand-pressed beef patties with crushed coriander seed, onion, tomato and green chili, seared until crisp at the edges.",
+          "short_en": "Hand-pressed spiced beef patties, seared crisp",
+          "desc_fa": "کباب دست‌ساز از گوشت گاو کوفته با تخم گشنیز، پیاز، بادنجان رومی و مرچ سبز؛ سرخ‌شده و برشته.",
+          "short_fa": "گوشت گاو کوفته با تخم گشنیز و مرچ سبز، برشته",
+          "photo": "chapli-kabob"
+        },
+        {
+          "id": "roasted-chicken",
+          "en": "Roasted Whole Chicken",
+          "fa": "مرغ سجی",
+          "fa_sub": "یک مرغ مکمل",
+          "price": 22,
+          "desc_en": "A whole chicken marinated in yogurt, garlic, ginger, lemon, cumin and red chili, roasted until golden. Made for sharing.",
+          "short_en": "Whole bird, yogurt and spice marinade, roasted golden",
+          "desc_fa": "یک مرغ مکمل، مزه‌دار با ماست، سیر، زنجبیل، لیمو، زیره و مرچ سرخ؛ کباب‌شده و طلایی. برای چند نفر.",
+          "short_fa": "مرغ مکمل، با ماست و مصاله؛ کباب‌شده و طلایی",
+          "photo": "roasted-chicken"
+        }
+      ]
+    },
+    {
+      "id": "classics",
+      "tv_screen": 2,
+      "en": "Afghan Classics",
+      "fa": "غذاهای اصیل افغانی",
+      "items": [
+        {
+          "id": "qabuli-palaw",
+          "en": "Qabuli Palaw",
+          "en_sub": "with lamb shank",
+          "fa": "قابلی پلو",
+          "fa_sub": "با ماهیچهٔ گوسفند",
+          "price": 18,
+          "badge_en": "House Specialty",
+          "badge_fa": "غذای خاص ما",
+          "desc_en": "Afghanistan's national dish. Slow-cooked lamb shank under fragrant long-grain rice with caramelized carrots and raisins.",
+          "short_en": "Lamb shank, fragrant rice, caramelized carrots and raisins",
+          "desc_fa": "غذای ملی افغانستان: ماهیچهٔ نرم گوسفند زیر برنج باریک خوشبو، با خلال زردک شیرین و کشمش.",
+          "short_fa": "ماهیچهٔ گوسفند، برنج خوشبو، زردک و کشمش",
+          "photo": "qabuli-palaw"
+        },
+        {
+          "id": "mantu",
+          "en": "Mantu",
+          "fa": "منتو",
+          "price": 18,
+          "desc_en": "Steamed dumplings filled with spiced beef and onion, topped with garlic yogurt, split chickpeas and dried mint.",
+          "short_en": "Steamed beef dumplings, garlic yogurt, dried mint",
+          "desc_fa": "خمیر نازک پر از گوشت گاو کوفته و پیاز، در بخار پخته؛ با ماست سیردار، دال نخود و نعناع خشک.",
+          "short_fa": "در بخار پخته؛ گوشت گاو، ماست سیردار و نعناع",
+          "photo": "mantu"
+        },
+        {
+          "id": "bolani",
+          "en": "Bolani",
+          "fa": "بولانی",
+          "price": 12,
+          "desc_en": "Thin flatbread stuffed with potato, cilantro and green pepper, pan-fried until crisp. Served with chutney.",
+          "short_en": "Crisp stuffed flatbread with potato and cilantro",
+          "desc_fa": "نان نازک پر از کچالو، گشنیز و مرچ سبز؛ سرخ‌شده و برشته، همراه با چتنی.",
+          "short_fa": "بولانی کچالو، برشته، همراه با چتنی",
+          "photo": "bolani"
+        },
+        {
+          "id": "sambosa",
+          "en": "Sambosa",
+          "fa": "سمبوسه",
+          "price": 2,
+          "unit": "each",
+          "desc_en": "Crisp pastry triangles filled with curried potato, onion and green peas.",
+          "short_en": "Crisp pastry with curried potato and peas",
+          "desc_fa": "سمبوسهٔ برشته با کچالو، پیاز، مشنگ و مصاله.",
+          "short_fa": "برشته، با کچالو و مشنگ",
+          "photo": "sambosa"
+        }
+      ]
+    },
+    {
+      "id": "burgers",
+      "tv_screen": 3,
+      "en": "Afghan Burgers",
+      "fa": "برگر افغانی",
+      "price_all": 9.99,
+      "desc_en": "Kabul's favorite street food. Your choice of filling wrapped in fresh bread with French fries, boiled egg, tomato, cucumber, onion, green pepper and parsley, finished with garlic sauce, tzatziki and hot sauce.",
+      "short_en": "Wrapped with fries, egg, fresh vegetables and three sauces",
+      "desc_fa": "غذای پرطرفدار کوچه‌های کابل: پیچیده در نان تازه با چپس، تخم جوش‌داده، بادنجان رومی، بادرنگ، پیاز، مرچ سبز و جعفری؛ با چتنی سیر، چتنی ماست و چتنی تند.",
+      "short_fa": "در نان با چپس، تخم، ترکاری تازه و سه نوع چتنی",
+      "photo": "afghan-burger",
+      "items": [
+        {
+          "id": "chicken-burger",
+          "en": "Chicken Burger",
+          "fa": "برگر مرغ",
+          "price": 9.99
+        },
+        {
+          "id": "sausage-burger",
+          "en": "Sausage Burger",
+          "fa": "برگر ساسچ",
+          "price": 9.99
+        },
+        {
+          "id": "beef-burger",
+          "en": "Beef Burger",
+          "fa": "برگر گوشت گاو",
+          "price": 9.99
+        }
+      ]
+    },
+    {
+      "id": "sides",
+      "tv_screen": 3,
+      "en": "Salad",
+      "fa": "سلاد",
+      "items": [
+        {
+          "id": "salad",
+          "en": "Salad",
+          "fa": "سلاد",
+          "price": 3.99,
+          "desc_en": "Lettuce, tomato, cucumber and red onion with cilantro, mint, green onion, lime and salt.",
+          "short_en": "Fresh-cut with cilantro, mint and lime",
+          "desc_fa": "کاهو، بادنجان رومی، بادرنگ و پیاز سرخ با گشنیز، نعناع، نوش‌پیاز، لیمو و نمک.",
+          "short_fa": "تازه، با گشنیز، نعناع و لیمو",
+          "photo": "salad"
+        }
+      ]
+    },
+    {
+      "id": "drinks",
+      "tv_screen": 3,
+      "en": "Drinks",
+      "fa": "نوشیدنی‌ها",
+      "items": [
+        {
+          "id": "doogh",
+          "en": "Doogh",
+          "en_sub": "yogurt drink",
+          "fa": "دوغ",
+          "price": 2.99,
+          "photo": "doogh"
+        },
+        {
+          "id": "juice",
+          "en": "Juice",
+          "fa": "جوس",
+          "price": 5.99
+        },
+        {
+          "id": "energy-drink",
+          "en": "Energy Drink",
+          "fa": "نوشیدنی انرژی‌زا",
+          "price": 2.99
+        },
+        {
+          "id": "soda",
+          "en": "Soda",
+          "fa": "نوشابه",
+          "price": 1.49
+        },
+        {
+          "id": "water",
+          "en": "Water",
+          "fa": "آب",
+          "price": 1
+        }
+      ]
+    }
+  ]
+}

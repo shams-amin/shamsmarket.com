@@ -1,0 +1,27 @@
+{
+  "build": "20261225-043423-4538",
+  "files": [
+    "1/",
+    "2/",
+    "3/",
+    "brand/logo-full.svg",
+    "brand/qr-shamsmarket.svg",
+    "brand/tokens.css",
+    "brand/wordmark.svg",
+    "data/fallback.js",
+    "data/menu.json",
+    "data/menukit.js",
+    "designs/charcoal/tv.css",
+    "designs/charcoal/tv.js",
+    "fonts/fonts.css",
+    "fonts/jost-latin-wght-normal.woff2",
+    "fonts/noto-nastaliq-urdu-arabic-wght-normal.woff2",
+    "fonts/noto-nastaliq-urdu-latin-wght-normal.woff2",
+    "fonts/vazirmatn-arabic-wght-normal.woff2",
+    "fonts/vazirmatn-latin-wght-normal.woff2",
+    "live.js",
+    "photos/lamb-kabob-tall.jpg",
+    "photos/qabuli-palaw.jpg",
+    "version.json"
+  ]
+}

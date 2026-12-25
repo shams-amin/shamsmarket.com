@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<!-- This page holds a key that can write to the website. It may load files from this site only and may talk to GitHub and to the public menu file only. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://api.github.com https://www.shamsmarket.com; base-uri 'none'; form-action 'self'">
+<meta name="theme-color" content="#FBF9F6">
+<title>Shams Market menu prices</title>
+<link rel="stylesheet" href="../brand/tokens.css?v=20261225-043423-4538">
+<link rel="stylesheet" href="../fonts/fonts.css?v=20261225-043423-4538">
+<link rel="stylesheet" href="admin.css?v=20261225-043423-4538">
+</head><body>
+
+<header class="top">
+  <img class="top-logo" src="../brand/wordmark-onlight.svg" alt="Shams Market" width="179" height="30">
+  <span class="top-title">TV menu</span>
+</header>
+
+<main>
+  <p id="status" class="status" role="status" aria-live="polite" hidden></p>
+
+  <!-- first run, or the key stopped working -->
+  <section id="view-key" hidden>
+    <h1>Connect this phone</h1>
+    <p class="lead">This page changes the prices on the TV screens. To do that it needs a key from GitHub, where the website is kept. You make the key once. It stays on this phone only.</p>
+    <form id="key-form" autocomplete="off">
+      <label for="key">GitHub key</label>
+      <input id="key" name="shams-menu-key" type="password" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="github_pat_…">
+      <p id="key-error" class="field-error" hidden></p>
+      <button type="submit" class="btn btn-main" id="key-save">Save key on this phone</button>
+    </form>
+
+    <h2>How to make the key</h2>
+    <ol class="steps">
+      <li>Open <a href="https://github.com/settings/personal-access-tokens/new?name=Shams+menu+phone&amp;description=Lets+the+phone+page+change+menu+prices&amp;expires_in=366&amp;contents=write" target="_blank" rel="noopener noreferrer">this GitHub page</a> and sign in as <b>shams-amin</b>. It is the page <b>Settings &rsaquo; Developer settings &rsaquo; Personal access tokens &rsaquo; Fine-grained tokens &rsaquo; Generate new token</b>.</li>
+      <li><b>Token name</b>: Shams menu phone.</li>
+      <li><b>Expiration</b>: pick the longest you are comfortable with (up to 366 days, or No expiration). When it runs out this page asks for a new key.</li>
+      <li><b>Resource owner</b>: shams-amin.</li>
+      <li><b>Repository access</b>: choose <b>Only select repositories</b>, then pick <b>shamsmarket.com</b>.</li>
+      <li><b>Permissions</b>: under Repository permissions, set <b>Contents</b> to <b>Read and write</b>. Leave everything else as it is. (GitHub adds Metadata: Read-only by itself.)</li>
+      <li>Tap <b>Generate token</b>. Copy the key. It starts with <b>github_pat_</b> and GitHub shows it only this one time.</li>
+      <li>Come back here, paste it in the box above and tap Save.</li>
+    </ol>
+    <p class="fine">The key can change files in the website and nothing else on your GitHub account. If this phone is lost, delete the key on the same GitHub page (Fine-grained tokens) and make a new one.</p>
+  </section>
+
+  <!-- the menu -->
+  <section id="view-menu" hidden>
+    <p class="lead" id="menu-lead">Change a price or mark something sold out, then tap Publish.</p>
+    <div id="sections"></div>
+
+    <div class="tools">
+      <button type="button" class="btn btn-quiet" id="reload">Reload the menu</button>
+      <button type="button" class="btn btn-quiet" id="forget">Forget this phone</button>
+      <p class="fine" id="loaded-note"></p>
+    </div>
+  </section>
+</main>
+
+<div id="bar" class="bar" hidden>
+  <button type="button" class="btn btn-main" id="publish" disabled>No changes</button>
+</div>
+
+<div id="sheet" class="sheet" hidden>
+  <div class="sheet-card" role="dialog" aria-modal="true" aria-labelledby="sheet-title">
+    <h2 id="sheet-title">Publish these changes?</h2>
+    <ul id="sheet-list" class="sheet-list"></ul>
+    <button type="button" class="btn btn-main" id="sheet-go">Publish now</button>
+    <button type="button" class="btn btn-quiet" id="sheet-back">Not yet</button>
+  </div>
+</div>
+
+<script src="admin.js?v=20261225-043423-4538"></script>
+</body></html>

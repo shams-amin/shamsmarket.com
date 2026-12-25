@@ -1,0 +1,165 @@
+/* Shams Market TV menu, design "red".
+   The storefront sign brought indoors: a red field, a black panel, cream type. Three colours, no more.
+   Every rule is scoped under #stage; sizes are px on a 1920 x 1080 stage. */
+
+body { margin: 0; } /* the thin tv.html test page needs this; the live player sets it itself */
+
+#stage {
+  width: 1920px; height: 1080px; position: relative; overflow: hidden;
+  --red: var(--sm-red-deep, #B21D15);
+  --blk: var(--sm-black, #121010);
+  --crm: var(--sm-cream, #F6F1EB);
+  --rule: rgba(246, 241, 235, .5);
+  --name: 60px;      /* item names, Oswald capitals */
+  --dari: 46px;      /* Dari names */
+  --price: 64px;     /* prices */
+  --title: 140px;    /* section title, Latin */
+  --title-fa: 132px; /* section title, Dari */
+  background: var(--red); color: var(--crm);
+  font-family: var(--font-latin, 'Jost', sans-serif); font-weight: 500; font-size: 34px; line-height: 1.25;
+  -webkit-font-smoothing: antialiased; font-kerning: normal;
+}
+#stage * { box-sizing: border-box; margin: 0; padding: 0; }
+#stage img { display: block; }
+#stage [lang="fa-AF"] { letter-spacing: 0; text-transform: none; }
+
+/* ---- the two blocks (screens 1 and 2 mirror each other) ---- */
+#stage .panel { position: absolute; top: 0; bottom: 0; width: 600px; background: var(--blk); overflow: hidden; }
+#stage .field { position: absolute; top: 54px; bottom: 54px; display: flex; flex-direction: column; }
+#stage[data-screen="1"] .panel { left: 0; }
+#stage[data-screen="1"] .field { left: 600px; right: 0; padding: 0 96px 0 72px; }
+#stage[data-screen="2"] .panel { right: 0; }
+#stage[data-screen="2"] .field { left: 0; right: 600px; padding: 0 72px 0 96px; }
+
+#stage .panel .logo { position: absolute; left: 96px; top: 62px; width: 408px; height: auto; z-index: 2; }
+#stage .shot { position: absolute; }
+#stage .shot img { width: 100%; height: 100%; object-fit: cover; }
+#stage .shot::after { content: ""; position: absolute; left: 0; top: 0; right: 0; bottom: 0; }
+
+/* screen 1: the grill fills the panel below the logo; a black edge keeps it off the red */
+#stage[data-screen="1"] .shot { left: 0; right: 40px; top: 250px; bottom: 0; }
+#stage[data-screen="1"] .shot img { object-position: 50% 28%; }
+#stage[data-screen="1"] .shot::after { background: linear-gradient(to bottom, #121010 0, rgba(18, 16, 16, 0) 190px); }
+
+/* screen 2: the whole platter, its own dark ground fading into the panel */
+#stage[data-screen="2"] .shot { left: -25px; top: 412px; width: 650px; height: 433px; }
+#stage[data-screen="2"] .shot::after {
+  background:
+    linear-gradient(to right, #121010 0, #121010 33px, rgba(18, 16, 16, 0) 120px),
+    linear-gradient(to bottom, #121010 0, rgba(18, 16, 16, 0) 96px),
+    linear-gradient(to top, #121010 0, rgba(18, 16, 16, 0) 30px);
+}
+
+/* ---- section header: Latin title at the left, Dari title at the right, a heavy cream rule ---- */
+#stage .sec + .sec { margin-top: 40px; }
+#stage .hd {
+  display: flex; flex-wrap: wrap; align-items: baseline;
+  border-bottom: 6px solid var(--crm); padding-bottom: 4px; margin-top: -.12em; font-size: var(--title);
+}
+#stage .hd-en {
+  font: 700 var(--title)/1 var(--font-condensed, 'Oswald', sans-serif);
+  text-transform: uppercase; letter-spacing: .005em; white-space: nowrap;
+}
+#stage .hd-fa {
+  font: 400 var(--title-fa)/1 var(--font-dari-display, 'Lalezar', 'Vazirmatn', sans-serif);
+  margin-left: auto; margin-top: 14px; padding-left: 40px; white-space: nowrap;
+}
+#stage .hd-pr {
+  font: 700 var(--title)/1 var(--font-condensed, 'Oswald', sans-serif);
+  font-variant-numeric: tabular-nums lining-nums; margin-left: 36px; white-space: nowrap;
+}
+#stage .hd-pr.out { font-size: 34px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; }
+
+/* the one description a whole section shares, or a single item's */
+#stage .sd { display: flex; align-items: baseline; padding: 14px 0 16px; border-bottom: 2px solid var(--rule); }
+#stage .sec.solo .sd { border-bottom: 0; padding-bottom: 0; }
+
+/* ---- rows: name, Dari name and price on one baseline; description under the name ---- */
+#stage .row { padding: 11px 0 11px; border-bottom: 2px solid var(--rule); }
+#stage .row:last-child { border-bottom: 0; }
+/* The name line is exactly one line high and clips below it. When a row runs short of room (a longer
+   price, a dollar sign), the small qualifiers wrap inside their own group and drop out of sight, the
+   Dari one first, instead of pushing the price off its edge. */
+#stage .l1 {
+  display: flex; flex-wrap: nowrap; align-items: baseline; overflow: hidden;
+  height: calc(var(--name) * 1.02 + var(--dari) * .455); margin-bottom: -6px;
+}
+#stage .nm { display: flex; flex-wrap: wrap; align-items: baseline; flex: 0 1 auto; }
+#stage .en {
+  font: 600 var(--name)/1.14 var(--font-condensed, 'Oswald', sans-serif);
+  text-transform: uppercase; letter-spacing: .01em; white-space: nowrap;
+}
+#stage .ensub { font: 500 30px/1.2 var(--font-latin, 'Jost', sans-serif); margin: 24px 0 0 16px; white-space: nowrap; }
+#stage .fa {
+  display: flex; flex-wrap: wrap; align-items: baseline; flex: 0 1000 auto;
+  margin-left: auto; padding-left: 28px; white-space: nowrap;
+  font: 600 var(--dari)/1.4 var(--font-dari, 'Vazirmatn', 'Jost', sans-serif);
+}
+#stage .fasub { font-size: 30px; font-weight: 500; margin-right: 14px; }
+#stage .pr {
+  font: 600 var(--price)/1 var(--font-condensed, 'Oswald', sans-serif);
+  font-variant-numeric: tabular-nums lining-nums;
+  flex: 0 0 auto; min-width: calc(var(--slot-em, 1) * var(--price)); margin-left: 40px; text-align: right; white-space: nowrap;
+}
+#stage .pr.out { font-size: 32px; letter-spacing: .06em; text-transform: uppercase; }
+#stage .l2 { display: flex; align-items: baseline; }
+#stage .ds { flex: 1 1 auto; min-width: 0; font: 500 34px/1.25 var(--font-latin, 'Jost', sans-serif); }
+#stage .unit { font: 500 32px/1.25 var(--font-latin, 'Jost', sans-serif); margin-left: auto; padding-left: 32px; white-space: nowrap; }
+#stage .l2 .pr.out { min-width: 0; margin: 2px 0 0; text-align: left; }
+
+/* stacked rows: English name and price on one line, the Dari name under the English */
+#stage .row.stack .l1 { height: calc(var(--name) * 1.14); margin-bottom: 0; }
+#stage .row.stack .pr { margin-left: auto; }
+#stage .row.stack .nm { margin-right: 40px; }
+#stage .row.stack .l2 .fa { flex: 0 0 auto; margin: -4px 0 -10px; padding-left: 0; }
+
+/* the badge sits above the name, a cream label on the red */
+#stage .tagline { display: flex; margin-bottom: 5px; }
+#stage .tag {
+  font: 600 30px/1 var(--font-condensed, 'Oswald', sans-serif);
+  text-transform: uppercase; letter-spacing: .1em;
+  background: var(--crm); color: var(--red); padding: 4px 11px 5px 14px;
+}
+
+/* sold out: the row steps back, the words "Sold out" stay readable */
+#stage .row.is-out .nm, #stage .row.is-out .fa, #stage .row.is-out .ds, #stage .row.is-out .tagline,
+#stage .sec.solo.is-out .hd-en, #stage .sec.solo.is-out .hd-fa, #stage .sec.solo.is-out .sd { opacity: .45; }
+
+/* ---- screen 3: two columns on the red, the facts in a black block ---- */
+#stage[data-screen="3"] { --title: 88px; --title-fa: 88px; }
+#stage .col { position: absolute; top: 54px; display: flex; flex-direction: column; }
+#stage .col-a { left: 96px; width: 708px; bottom: 54px; }
+#stage .col-b { left: 860px; right: 0; bottom: 0; }
+#stage .col-b .sec { margin-right: 96px; }
+#stage[data-screen="3"] .hd { padding-bottom: 8px; }
+#stage[data-screen="3"] .row { padding: 9px 0 10px; }
+#stage[data-screen="3"] .l1 { margin-bottom: -12px; }
+#stage[data-screen="3"] .row.stack .l1 { margin-bottom: 0; }
+#stage[data-screen="3"] .sec + .sec { margin-top: 58px; }
+#stage[data-screen="3"] .col-a.dense .sec + .sec { margin-top: 40px; }
+#stage[data-screen="3"] .sd { padding: 16px 0 19px; }
+
+#stage .facts {
+  flex: 1 1 auto; min-height: 380px; margin-top: 40px; background: var(--blk);
+  padding: 34px 96px 54px 40px; display: flex; align-items: flex-start;
+}
+#stage .mark { flex: 0 0 auto; width: 259px; }
+#stage .qr { width: 259px; height: 259px; background: var(--crm); }
+#stage .qr img { width: 100%; height: 100%; }
+#stage .logo-s { width: 259px; height: auto; margin-top: 16px; }
+#stage .info { flex: 1 1 auto; min-width: 0; margin-left: 40px; }
+#stage .web, #stage .tel {
+  font: 600 44px/1.14 var(--font-condensed, 'Oswald', sans-serif);
+  text-transform: uppercase; letter-spacing: .02em; white-space: nowrap;
+  font-variant-numeric: tabular-nums lining-nums;
+}
+#stage .web { margin-top: -.1em; }
+#stage .trust { margin-top: 14px; padding-top: 12px; border-top: 2px solid rgba(246, 241, 235, .35); }
+#stage .naan { margin-top: 2px; }
+#stage .halal, #stage .cater-t {
+  font: 600 32px/1.2 var(--font-condensed, 'Oswald', sans-serif);
+  text-transform: uppercase; letter-spacing: .06em;
+}
+#stage .naan, #stage .cater { font: 500 30px/1.27 var(--font-latin, 'Jost', sans-serif); }
+#stage .cater { margin-top: 8px; }
+#stage .cater-t { margin-right: 6px; }
